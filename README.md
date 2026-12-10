@@ -6,3 +6,8 @@ Pages:
 - poetry/shakespearean-sonnet-lab.html — Shakespearean sonnet workshop (Sonnet 18).
 - poetry/ballad-highwayman-lab.html — Ballad workshop (The Highwayman by Alfred Noyes).
 - poetry/ballad-snowy-river-lab.html — Bush ballad workshop (The Man from Snowy River by Banjo Paterson).
+
+Examination preparation:
+
+- index.html — Central Literature Labs lesson directory.
+- exam-preparation/beyond-appearances-unit-1.html — Beyond Appearances, Unit 1: illustrated 90-minute poetry-analysis workshop (Richard Cory).
