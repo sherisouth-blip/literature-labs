@@ -6,6 +6,7 @@ Pages:
 - poetry/shakespearean-sonnet-lab.html — Shakespearean sonnet workshop (Sonnet 18).
 - poetry/ballad-highwayman-lab.html — Ballad workshop (The Highwayman by Alfred Noyes).
 - poetry/ballad-snowy-river-lab.html — Bush ballad workshop (The Man from Snowy River by Banjo Paterson).
+- poetry/haiku-tanka-lab.html — Haiku and tanka workshop (Bashō, Issa, Buson and two Hyakunin Isshu tanka).
 
 Examination preparation:
 
