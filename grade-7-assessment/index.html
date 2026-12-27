@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Grade 7 English Assessment</title>
+<title>English Assessment</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f5f1e8;color:#23303b;font:18px/1.6 Georgia,"Times New Roman",serif}
@@ -22,7 +22,7 @@ audio{width:100%;margin:10px 0}
 .topic{font-size:23px;line-height:1.4;margin:12px 0}
 .save{font-size:14px;color:#51606b}li{margin-bottom:8px}
 </style></head><body><main>
-<h1>Grade 7 English Assessment</h1>
+<h1>English Assessment</h1>
 <p class="how">Do your best and don't look anything up. This shows what you can already do.</p>
 <nav aria-label="Parts"><a href="#p1">1 Speaking</a><a href="#p2">2 Reading</a><a href="#p3">3 Listening</a><a href="#p4">4 Opinion talk</a><a href="#p5">5 Writing</a></nav>
 
@@ -70,7 +70,7 @@ t.addEventListener('input',function(){try{localStorage.setItem(K+t.id,t.value)}c
 function show(s){g('ck').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
 function stop(){clearInterval(tm)}
 function go(s){stop();var end=Date.now()+s*1000;show(s);tm=setInterval(function(){var r=Math.max(0,Math.ceil((end-Date.now())/1000));show(r);if(!r){stop();g('ck').textContent="Time's up"}},250)}
-function copyAll(){var s='Grade 7 English Assessment\n';T.forEach(function(t){var l=document.querySelector('label[for="'+t.id+'"]');s+='\n'+l.textContent+'\n'+(t.value||'(blank)')+'\n'});
+function copyAll(){var s='English Assessment\n';T.forEach(function(t){var l=document.querySelector('label[for="'+t.id+'"]');s+='\n'+l.textContent+'\n'+(t.value||'(blank)')+'\n'});
 var o=g('out');o.style.display='block';o.value=s;o.focus();o.select();o.setSelectionRange(0,s.length);
 var ok=false;try{ok=document.execCommand('copy')}catch(e){}
 g('msg').textContent=ok?'Copied. Now paste them to your teacher.':'Select the text in the box and copy it.'}

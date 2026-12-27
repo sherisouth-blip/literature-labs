@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>English Assessment</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f1e8;color:#23303b;font:18px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 70px}
+h1{font-size:34px;line-height:1.2;margin:0 0 6px}h2{font-size:25px;margin:0 0 6px}
+p{margin:0 0 14px}.ui,button,label,nav a,.save{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+nav{margin:18px 0 24px}nav a{display:inline-block;margin:0 6px 8px 0;padding:8px 14px;border:1px solid #23606e;border-radius:6px;color:#1b4f5b;text-decoration:none;font-size:15px;background:#fff}
+section{background:#fff;border:1px solid #ddd5c3;border-radius:10px;padding:22px 20px;margin:0 0 22px}
+.how{color:#51606b;font-size:16px}
+label{display:block;font-weight:600;font-size:16px;margin:18px 0 6px}
+textarea{width:100%;min-height:84px;padding:10px;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;border:1px solid #8b98a1;border-radius:6px;background:#fdfcf9;color:#23303b;resize:vertical}
+textarea.big{min-height:220px}
+textarea:focus,button:focus,a:focus{outline:3px solid #e0a63a;outline-offset:1px}
+.story{border-top:1px solid #ddd5c3;border-bottom:1px solid #ddd5c3;padding:16px 0 4px;margin:14px 0;font-size:20px;line-height:1.7}
+button{font-size:16px;padding:10px 16px;margin:4px 8px 4px 0;border:0;border-radius:6px;background:#23606e;color:#fff;cursor:pointer}
+button.alt{background:#fff;color:#1b4f5b;border:1px solid #23606e}
+audio{width:100%;margin:10px 0}
+.clock{font:700 40px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:12px 0}
+.topic{font-size:23px;line-height:1.4;margin:12px 0}
+.save{font-size:14px;color:#51606b}li{margin-bottom:8px}
+</style></head><body><main>
+<h1>English Assessment</h1>
+<p class="how">Do your best and don't look anything up. This shows what you can already do.</p>
+<nav aria-label="Parts"><a href="#p1">1 Speaking</a><a href="#p2">2 Reading</a><a href="#p3">3 Listening</a><a href="#p4">4 Opinion talk</a><a href="#p5">5 Writing</a></nav>
+
+<section id="p1"><h2>Part 1: Speaking</h2><p>Your teacher will ask you some questions. They start easy and get harder.</p><p class="how">Listen carefully and answer in full sentences. Add details and examples. If you don't understand a question, ask your teacher to repeat it.</p></section>
+
+<section id="p2"><h2>Part 2: Reading</h2><p class="how">Read the story aloud to your teacher. Then answer the questions.</p>
+<div class="story"><p><strong>The Smallest Crane</strong></p>
+<p>Mina had folded ninety-nine paper cranes, and each one was smaller than the last. The first was as wide as her hand. The ninety-ninth could sit on a coin.</p>
+<p>For the hundredth, she cut a square no bigger than her fingernail. She used tweezers and held her breath. On the ninth fold, the paper tore.</p>
+<p>“Just use a bigger piece,” said her brother from the doorway. “Nobody will know.”</p>
+<p>Mina looked at the row of cranes on the windowsill. Then she swept the torn scrap into her palm, but she did not throw it away. She set it at the end of the row, after number ninety-nine.</p>
+<p>“There,” she said, and reached for the scissors.</p></div>
+<label for="r1">1. What goes wrong, and when?</label><textarea id="r1"></textarea>
+<label for="r2">2. Why do you think Mina keeps the torn scrap?</label><textarea id="r2"></textarea>
+<label for="r3">3. What will Mina do next? Which words in the story tell you?</label><textarea id="r3"></textarea></section>
+
+<section id="p3"><h2>Part 3: Listening</h2><p class="how">You will hear a school announcement about Maker Club. Listen twice. Take notes the first time, then answer the questions.</p>
+<audio id="au" controls preload="auto" src="maker-club.mp3">Your browser can't play this audio.</audio>
+<label for="l0">My notes</label><textarea id="l0"></textarea>
+<label for="l1">1. When and where is the first meeting?</label><textarea id="l1"></textarea>
+<label for="l2">2. Why did the plan change?</label><textarea id="l2"></textarea>
+<label for="l3">3. What should students bring, and what is not allowed?</label><textarea id="l3"></textarea>
+<label for="l4">4. How many places are left?</label><textarea id="l4"></textarea>
+<label for="l5">5. Why does Ms. Carter mention the phone stand?</label><textarea id="l5"></textarea></section>
+
+<section id="p4"><h2>Part 4: Opinion talk</h2><p class="how">Take one minute to prepare, then talk for two minutes. Give your opinion, your reasons and an example.</p>
+<p class="topic">Should every school give students time to make things by hand?</p>
+<div class="clock" id="ck">1:00</div>
+<button type="button" onclick="go(60)">Prepare: 1 minute</button><button type="button" onclick="go(120)">Talk: 2 minutes</button><button type="button" class="alt" onclick="stop()">Stop</button>
+<label for="o1">Quick notes</label><textarea id="o1"></textarea></section>
+
+<section id="p5"><h2>Part 5: Writing (homework)</h2>
+<p>Explain how to make one of your own tiny crafts to someone who has never tried it. Write one clear paragraph with the steps in order.</p>
+<label for="w1">My paragraph</label><textarea id="w1" class="big"></textarea></section>
+
+<section><h2>Finished?</h2><p class="how">Copy your answers and paste them into the Zoom chat or an email to your teacher.</p>
+<button type="button" onclick="copyAll()">Copy my answers</button><button type="button" class="alt" onclick="clearAll()">Clear everything</button>
+<p class="save" id="msg" role="status">Your answers are saved on this device as you type.</p>
+<textarea id="out" aria-label="All my answers" style="display:none" class="big" readonly></textarea></section>
+</main><script>
+var K='g7-assess-',T=[].slice.call(document.querySelectorAll('textarea:not(#out)')),tm=null;
+function g(i){return document.getElementById(i)}
+T.forEach(function(t){try{t.value=localStorage.getItem(K+t.id)||''}catch(e){}
+t.addEventListener('input',function(){try{localStorage.setItem(K+t.id,t.value)}catch(e){}})});
+function show(s){g('ck').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function stop(){clearInterval(tm)}
+function go(s){stop();var end=Date.now()+s*1000;show(s);tm=setInterval(function(){var r=Math.max(0,Math.ceil((end-Date.now())/1000));show(r);if(!r){stop();g('ck').textContent="Time's up"}},250)}
+function copyAll(){var s='English Assessment\n';T.forEach(function(t){var l=document.querySelector('label[for="'+t.id+'"]');s+='\n'+l.textContent+'\n'+(t.value||'(blank)')+'\n'});
+var o=g('out');o.style.display='block';o.value=s;o.focus();o.select();o.setSelectionRange(0,s.length);
+var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+g('msg').textContent=ok?'Copied. Now paste them to your teacher.':'Select the text in the box and copy it.'}
+function clearAll(){if(!confirm('Clear all your answers?'))return;T.forEach(function(t){t.value='';try{localStorage.removeItem(K+t.id)}catch(e){}});g('out').style.display='none';g('msg').textContent='Cleared.'}
+</script></body></html>
