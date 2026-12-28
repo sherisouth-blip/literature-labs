@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>if(location.hash.indexOf('#studio-')===0){let d=document.documentElement;d.style.visibility='hidden';setTimeout(()=>{d.style.visibility=''},8000)}</script>
 <style>
   :root {
     --paper: #f7f1e3;
@@ -287,7 +288,7 @@
     <p class="eyebrow">Step 1 · On the Road</p>
     <h2>Where Do Travellers Stop?</h2>
     <p class="lead">Before we meet the highwayman, let’s think about long journeys: now, and 300 years ago.</p>
-    <div class="task">
+    <div class="task" data-studio="last-trip">
       <p class="eyebrow">Warm up</p>
       <h3>Your last long trip</h3>
       <p>Think of the last long trip you took by car or bus. Where did you stop along the way, and why did you stop there?</p>
@@ -302,7 +303,7 @@
       <div class="fact"><h3>The inn</h3><p>Travellers ate, drank and slept at the inn. Coaches rolled through an archway into the <strong>inn-yard</strong> behind, where the stables were. Watch for the inn-yard in the poem!</p></div>
     </div>
 
-    <div class="card">
+    <div class="card" data-studio="then-and-now">
       <p class="eyebrow">Activity 1</p>
       <h3>Then and now</h3>
       <p>Each stop on a modern Australian road trip has a partner at an old English inn. <strong>Drag</strong> each 1700s card to its modern partner, or <strong>tap</strong> a card and then tap a box.</p>
@@ -327,7 +328,7 @@
       <div class="fact"><h3>Harsh punishment</h3><p>Highway robbery was punished by hanging. Later, many thieves were sent far away instead, as convicts. From 1788, many of them were sent to <strong>Australia</strong>.</p></div>
     </div>
 
-    <div class="card">
+    <div class="card" data-studio="dress">
       <p class="eyebrow">Activity 2</p>
       <h3>Dress the highwayman</h3>
       <p>In the poem, Noyes tells us exactly what his highwayman wore. Tap each item from the poem to dress him and find out what it means.</p>
@@ -411,7 +412,7 @@
       <div class="fact"><h3>Out of work</h3><p>When wars ended, thousands of soldiers and sailors came home with no jobs. Men who knew how to ride and shoot, but had no money, sometimes turned to robbery.</p></div>
     </div>
 
-    <div class="card">
+    <div class="card" data-studio="hard-times">
       <p class="eyebrow">Activity 3</p>
       <h3>Hard times: then and now</h3>
       <p>Imagine you lost your job and had no money for food. Where could you turn? Drag or tap each card into the right column: <strong>England in the 1700s</strong>, <strong>Australia today</strong>, or <strong>Both</strong>.</p>
@@ -424,7 +425,7 @@
       <strong>An Australian connection.</strong> About 160,000 convicts were sent from Britain to Australia between 1788 and 1868. Many of them had been convicted of theft. Australia later had its own highwaymen, the <strong>bushrangers</strong>, who robbed travellers and coaches in the bush. The most famous, <strong>Ned Kelly</strong>, was hanged in Melbourne in 1880.
     </div>
 
-    <div class="task">
+    <div class="task" data-studio="hungry-or-greedy">
       <p class="eyebrow">Think and write</p>
       <h3>Hungry or greedy?</h3>
       <p>Imagine a young man in 1750. He has lost his job, and his family is hungry. What choices does he have? Does being hungry make robbery right? Think about the travellers he would frighten, too.</p>
@@ -451,7 +452,7 @@
       <button type="button" class="btn btn-ghost" onclick="stopSpeech()">Stop</button>
     </div>
     <p id="noSpeech" class="muted" style="display:none;">This browser can’t read aloud. Your tutor can read the poem with you instead.</p>
-    <div id="poemText">
+    <div id="poemText" data-studio-for="story-order tims-choice refrain">
 <div class="part-head">Part One</div>
 <div class="stanza" id="p1s1"><div class="st-head"><span class="st-num">1</span><button type="button" class="listen-btn" data-say="p1s1" aria-label="Listen to stanza 1"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>Listen</button></div><p class="st-text"><span class="pl">The wind was a <button type="button" class="gloss" data-word="torrent" data-def="a fast, rushing flood of water">torrent</button> of darkness among the gusty trees.</span><br><span class="pl">The moon was a ghostly <button type="button" class="gloss" data-word="galleon" data-def="a large old sailing ship">galleon</button> tossed upon cloudy seas.</span><br><span class="pl">The road was a ribbon of moonlight over the purple <button type="button" class="gloss" data-word="moor" data-def="wild, open hilly land with few trees">moor</button>,</span><br><span class="pl">And the highwayman came riding—</span><br><span class="ind">Riding—riding—</span><br><span class="pl">The highwayman came riding, up to the old inn-door.</span></p></div>
 <div class="stanza" id="p1s2"><div class="st-head"><span class="st-num">2</span><button type="button" class="listen-btn" data-say="p1s2" aria-label="Listen to stanza 2"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>Listen</button></div><p class="st-text"><span class="pl">He’d a <button type="button" class="gloss" data-word="French cocked-hat" data-def="a hat with the brim turned up on three sides (a tricorn)">French cocked-hat</button> on his forehead, a bunch of lace at his chin,</span><br><span class="pl">A coat of the <button type="button" class="gloss" data-word="claret" data-def="dark red, the colour of red wine">claret</button> velvet, and <button type="button" class="gloss" data-word="breeches" data-def="trousers that end just below the knee">breeches</button> of brown <button type="button" class="gloss" data-word="doe-skin" data-def="soft leather made from deer skin">doe-skin</button>.</span><br><span class="pl">They fitted with never a wrinkle. His boots were up to the thigh.</span><br><span class="pl">And he rode with a jewelled twinkle,</span><br><span class="ind">His pistol butts a-twinkle,</span><br><span class="pl">His <button type="button" class="gloss" data-word="rapier hilt" data-def="the handle of a long, thin sword">rapier hilt</button> a-twinkle, under the jewelled sky.</span></p></div>
@@ -474,7 +475,7 @@
     </div>
     <div id="poemGloss" class="gloss-box hidden" aria-live="polite"></div>
 
-    <div class="card">
+    <div class="card" data-studio="story-order">
       <p class="eyebrow">Activity 4</p>
       <h3>Put the story in order</h3>
       <p>Drag the events into the order they happen in the poem, or use the arrows. Then check.</p>
@@ -482,7 +483,7 @@
       <button class="btn" onclick="checkOrder()">Check</button>
       <div id="orderStory-fb" class="fb"></div>
     </div>
-    <div class="task">
+    <div class="task" data-studio="tims-choice">
       <p class="eyebrow">Think and write</p>
       <h3>Tim’s choice</h3>
       <p>Tim the ostler hears the highwayman’s promise, and the soldiers arrive the next day. Why do you think Tim tells the soldiers? What does the poem say about how Tim feels?</p>
@@ -522,7 +523,7 @@
       <div class="ln"><span class="t">The highwayman came riding, up to the old inn-<span class="rw b">door</span>.</span><span class="rl b">B</span></div>
     </div>
 
-    <div class="card">
+    <div class="card" data-studio="sonnet-or-ballad">
       <p class="eyebrow">Activity 5</p>
       <h3>Sonnet, ballad, or both?</h3>
       <p>You’ve studied sonnets. Now compare. Choose the best answer for each feature.</p>
@@ -531,7 +532,7 @@
       <div id="sortForm-fb" class="fb"></div>
     </div>
 
-    <div class="card">
+    <div class="card" data-studio="repetition">
       <p class="eyebrow">Activity 6</p>
       <h3>Repetition hunt</h3>
       <p>Here are the last three lines of the first stanza. Tap <strong>every</strong> word that is repeated to sound like hoofbeats.</p>
@@ -540,7 +541,7 @@
       <div id="huntRiding-fb" class="fb"></div>
     </div>
 
-    <div class="task">
+    <div class="task" data-studio="refrain">
       <p class="eyebrow">Think and write</p>
       <h3>The refrain comes back</h3>
       <p>In Part One, the highwayman promises: <em>“Look for me by moonlight, / Watch for me by moonlight, / I’ll come to thee by moonlight.”</em> In Part Two, Bess hears those same words in her head while she is tied up. Why do you think Noyes repeats them at her worst moment? How do they sound different the second time?</p>
@@ -561,7 +562,7 @@
       <p class="muted" style="margin:10px 0 0;">“Tlot-tlot” is <strong>onomatopoeia</strong>: a word that sounds like what it describes, like <em>buzz</em> or <em>splash</em>. Listen: the hoofbeats get louder, the way the highwayman comes nearer and nearer.</p>
     </div>
 
-    <div class="card">
+    <div class="card" data-studio="gallop">
       <p class="eyebrow">Activity 7</p>
       <h3>Feel the gallop</h3>
       <p>Read the first line aloud. Tap every syllable you hear as <strong>strong</strong>. Tap again to undo.</p>
@@ -570,7 +571,7 @@
       <div id="beatLine-fb" class="fb"></div>
     </div>
 
-    <div class="card">
+    <div class="card" data-studio="picture-it">
       <p class="eyebrow">Activity 8</p>
       <h3>Picture it</h3>
       <p>Noyes paints pictures with words. Match each picture-phrase from the poem to the real thing it describes. Drag, or tap a card and then a box.</p>
@@ -579,7 +580,7 @@
       <div id="matchImage-fb" class="fb"></div>
     </div>
 
-    <div class="card">
+    <div class="card" data-studio="metaphor-or-simile">
       <p class="eyebrow">Activity 9</p>
       <h3>Metaphor or simile?</h3>
       <p>A <strong>simile</strong> compares using <em>like</em> or <em>as</em>: “his hair like mouldy hay.” A <strong>metaphor</strong> says one thing <em>is</em> another: “the road was a ribbon.”</p>
@@ -595,7 +596,7 @@
     <p class="eyebrow">Step 6 · Write Your Ballad</p>
     <h2>A Journey Ballad</h2>
     <p class="lead">Now it’s your turn. Write the opening of a ballad about a journey today: a road trip, a late-night bus, a ride home in a storm. Something goes wrong, or something surprising happens.</p>
-    <div class="card">
+    <div class="card" data-studio="plan">
       <p class="eyebrow">Plan</p>
       <label for="planWho"><strong>Who is travelling?</strong></label>
       <input type="text" id="planWho" placeholder="e.g. a truck driver on the Hume Highway">
@@ -608,19 +609,19 @@
       <label for="planRefrain"><strong>Your repeated line (refrain)</strong>: something you’ll repeat, like “Riding—riding—”</label>
       <input type="text" id="planRefrain" placeholder="e.g. Driving—driving—">
     </div>
-    <h3>Choose your stanza shape</h3>
-    <div class="radio-row">
+    <h3 data-studio="plan">Choose your stanza shape</h3>
+    <div class="radio-row" data-studio="plan">
       <label><input type="radio" name="shape" value="Traditional: 4 lines, ABCB" checked> Traditional: 4 lines, ABCB</label>
       <label><input type="radio" name="shape" value="Noyes style: 6 lines, AABCCB"> Noyes style: 6 lines, AABCCB</label>
     </div>
-    <label for="draftBox"><strong>My first stanza (or two)</strong></label>
-    <textarea id="draftBox" placeholder="Write your stanza here, one line per line..." style="min-height:170px; font-family:'Fraunces', Georgia, serif; font-size:1.08em; line-height:1.7;"></textarea>
-    <div class="line-count" id="lineInfo">0 lines</div>
-    <div id="analysis"></div>
+    <label data-studio="ballad" for="draftBox"><strong>My first stanza (or two)</strong></label>
+    <textarea data-studio="ballad" id="draftBox" placeholder="Write your stanza here, one line per line..." style="min-height:170px; font-family:'Fraunces', Georgia, serif; font-size:1.08em; line-height:1.7;"></textarea>
+    <div class="line-count" data-studio="ballad" id="lineInfo">0 lines</div>
+    <div data-studio="ballad" id="analysis"></div>
     <button class="btn btn-export" onclick="exportWork()">Copy for Google Doc</button>
     <button class="btn" onclick="savePDF()">Save as PDF</button>
     <div id="exportStatus" class="export-status">Copied to clipboard! Paste it into your Google Doc.</div>
-    <div class="task" style="margin-top:22px;">
+    <div class="task" data-studio="ballad" style="margin-top:22px;">
       <p class="eyebrow">Take-home</p>
       <p style="margin:0;">Finish your ballad: write at least three more stanzas to tell the whole story. Use your refrain at least twice, and give your ending a twist, like Noyes’s ghostly last stanzas.</p>
     </div>
@@ -1231,5 +1232,7 @@ buildBeats();
 document.getElementById('draftBox').addEventListener('input', analyzeDraft);
 if (!canSpeak) document.getElementById('noSpeech').style.display = 'block';
 </script>
+<script src="../studio/highwayman.js"></script>
+<script src="https://kariyasu.com/studio-lesson.js"></script>
 </body>
 </html>
