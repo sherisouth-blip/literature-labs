@@ -12,3 +12,7 @@ Examination preparation:
 
 - index.html — Central Literature Labs lesson directory.
 - exam-preparation/beyond-appearances-unit-1.html — Beyond Appearances, Unit 1: illustrated 90-minute poetry-analysis workshop (Richard Cory).
+
+Novel study:
+
+- novel-study/patron-saints-of-nothing/ — Patron Saints of Nothing by Randy Ribay: lessons (home.html), history board (index.html), Before You Read for every chapter (before.html), and vocabulary (vocab.html). Moved here from IELTS-plans/history-board on 2026-12-28; the old addresses forward here.
