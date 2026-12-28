@@ -7,7 +7,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script>if(location.hash.indexOf('#studio-')===0){let d=document.documentElement;d.style.visibility='hidden';setTimeout(()=>{d.style.visibility=''},8000)}</script>
+<script>
+// A Kariyasu Studio link: wait for Studio, and say so if it does not come.
+if(location.hash.indexOf('#studio-')===0){
+  document.documentElement.style.visibility='hidden';
+  window.studioMissing=()=>{
+    document.documentElement.style.visibility='';
+    if(document.querySelector('.ks'))return;
+    const note=document.createElement('p');note.className='ks';note.setAttribute('role','alert');
+    note.style.cssText='margin:0;padding:16px 20px;background:#faf8f4;color:#111;font:600 16px/1.5 system-ui,sans-serif';
+    note.textContent='This link did not open. Reload the page before you write your answers.';
+    document.body.prepend(note);
+  };
+  setTimeout(studioMissing,8000);
+}
+</script>
 <style>
   :root {
     --paper: #f7f1e3;
@@ -1233,6 +1247,6 @@ document.getElementById('draftBox').addEventListener('input', analyzeDraft);
 if (!canSpeak) document.getElementById('noSpeech').style.display = 'block';
 </script>
 <script src="../studio/highwayman.js"></script>
-<script src="https://kariyasu.com/studio-lesson.js"></script>
+<script src="https://kariyasu.com/studio-lesson.js" onerror="window.studioMissing&&studioMissing()"></script>
 </body>
 </html>
