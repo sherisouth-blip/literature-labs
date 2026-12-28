@@ -5,7 +5,7 @@
 </style>
 <header><div><h1 style="font:inherit;letter-spacing:normal;margin:0">Third Conditional</h1> <small>Grammar &nbsp; / &nbsp; B2</small></div></header>
 <main><nav aria-label="Lesson steps"></nav>
-<section><div class="grid"><div><h2 class="prompt">What if?</h2><h3>The last train home</h3><p>Look at the platform. What happened to Leo? What do you think he wishes he had done differently?</p><p id="hint">Say your answers aloud or write them down. Then tap the thought bubble to see what Leo imagines.</p></div>
+<section><div class="grid"><div><h2 class="prompt">What if?</h2><h3>The last train home</h3><p>Look at the platform. What happened to Leo? What do you think he wishes he had done differently?</p><p id="hint">Say your answer aloud or write it in your notebook.</p></div>
 <div class="art"><button class="thought" aria-controls="hint" aria-expanded="false" aria-label="Reveal Leo’s thoughts"><span>What is Leo thinking?</span><span class="pic" role="img" aria-label="Leo imagines leaving home earlier and riding the train."></span></button><div class="pic" role="img" aria-label="Leo stands on the platform with a ticket as the train disappears into the distance."></div></div></div></section>
 <section hidden><aside>Meaning</aside><h2>One evening, two stories</h2><p>Leo is looking back. Which story really happened?</p><div class="pair"><div><small>Story A</small><h3>I left home late.<br>I missed the train.</h3><button onclick="meaning(false)">This happened</button></div><div><small>Story B</small><h3>I left home early.<br>I caught the train.</h3><button onclick="meaning(true)">This happened</button></div></div><output id="answer"></output>
 <div class="box"><aside>Leo imagines a different past</aside><blockquote><strong>If I had left home earlier,</strong> <em>I would have caught the train.</em></blockquote><p><strong>The imagined condition</strong> changes when Leo left. <em>The imagined result</em> changes what happened next. Neither happened.</p></div>
@@ -40,7 +40,7 @@ $('#back').hidden=!n;$('#next').textContent=n===4?'Start again ↺':steps[n+1]+'
 $('nav').children[n].scrollIntoView({inline:'nearest',block:'nearest'});window.scrollTo(0,0)}
 steps.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>show(i);$('nav').append(b)})
 $('#next').onclick=()=>show((current+1)%5);$('#back').onclick=()=>show(current-1);show(0)
-$('.thought').onclick=function(){let open=this.getAttribute('aria-expanded')==='false';this.setAttribute('aria-expanded',open);this.setAttribute('aria-label',open?'Hide Leo’s thoughts':'Reveal Leo’s thoughts');$('#hint').textContent=open?'In his imagination, what did Leo do differently? What happened as a result?':'Say your answers aloud or write them down. Then tap the thought bubble to see what Leo imagines.'}
+$('.thought').onclick=function(){let open=this.getAttribute('aria-expanded')==='false';this.setAttribute('aria-expanded',open);this.setAttribute('aria-label',open?'Hide Leo’s thoughts':'Reveal Leo’s thoughts');$('#hint').textContent=open?'In his imagination, what did Leo do differently? What happened as a result?':'Say your answer aloud or write it in your notebook.'}
 function meaning(wrong){$('#answer').textContent=wrong?'Look again. Leo is still on the platform. Which story fits?':'Yes. He missed the train. Story B happened only in his imagination.'}
 const norm=s=>s.toLowerCase().replaceAll('’',"'").replaceAll("n't"," not").replace(/\s+/g,' ').trim()
 function task(id,line,a,b){
