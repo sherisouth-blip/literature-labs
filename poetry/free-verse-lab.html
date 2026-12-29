@@ -563,6 +563,7 @@
         <span class="badge badge-sonnet">The poem</span>
         <h3>Fog (Carl Sandburg, 1916)</h3>
         <div class="poem" id="fogPoem">The fog comes<br>on little cat feet.<br><br>It sits looking<br>over harbor and city<br>on silent haunches<br>and then moves on.</div>
+        <button type="button" class="nav-btn say" data-say="The fog comes on little cat feet. It sits looking over harbor and city on silent haunches and then moves on.">🔊 Listen to the poem</button>
         <label for="q-fog"><strong>Read the poem aloud. The words are the same. What changed?</strong></label>
         <textarea id="q-fog" data-q="Fog: the words are the same. What changed?"></textarea>
         <details class="lbl-ans"><summary>Show a model answer</summary><p>I read it more slowly. Each line gives me one small picture. The space in the middle feels like the fog stopping to sit down.</p></details>
@@ -658,11 +659,22 @@ const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>
 function goTab(id) {
   document.querySelectorAll('.tab-content').forEach(t => t.classList.toggle('active', t.id === id));
   document.querySelectorAll('.tab-btn').forEach(b => { const on = b.dataset.tab === id; b.classList.toggle('active', on); if (on) { b.setAttribute('aria-current', 'step'); const bar = $('tabs'); if (bar.scrollWidth > bar.clientWidth) bar.scrollLeft = b.offsetLeft - 16; } else b.removeAttribute('aria-current'); });
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  hush();
   const top = document.querySelector('.hero').getBoundingClientRect().bottom + window.pageYOffset; if (window.pageYOffset > top) window.scrollTo(0, top);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go],[data-tab]'); if (b) goTab(b.dataset.go || b.dataset.tab); const s = e.target.closest('.say'); if (s) say(s.dataset.say); });
-function say(t) { if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.85; speechSynthesis.speak(u); }
+/* The recorded male voice speaks everything on voice-words.json. If it can't be reached, the device's own voice does. */
+const VOICE = 'https://tbrgkozypzlpbmetnorl.supabase.co/functions/v1/psn-tts?v=en-US-Chirp3-HD-Enceladus&w='; let player = null;
+function hush() { if (player) { player.pause(); player = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+function say(t) {
+  hush(); let used = false; const mine = player = new Audio(VOICE + encodeURIComponent(t));
+  const back = () => { if (used || player !== mine) return; used = true; deviceSay(t); };
+  mine.addEventListener('error', back); const p = mine.play(); if (p && p.catch) p.catch(back);
+}
+function deviceSay(t) {
+  if (!('speechSynthesis' in window)) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.85;
+  const v = speechSynthesis.getVoices().filter(x => /^en/i.test(x.lang)).find(x => /\b(male|guy|alex|aaron|daniel|fred|evan|nathan|tom|andrew|christopher)\b/i.test(x.name)); if (v) u.voice = v; speechSynthesis.speak(u);
+}
 
 /* ---------- Step 1 ---------- */
 function showFog() { $('fogBox').hidden = false; $('breakFog').hidden = true; }
@@ -686,7 +698,7 @@ function drawWord() {
   const w = WORDS[wordAt]; let first = Math.random() < 0.5; const l = sides.slice(-2); if (l.length === 2 && l[0] === l[1]) first = !l[0]; if (wordAt === WORDS.length - 1 && sides.slice(-(WORDS.length - 1)).every(s => s === first)) first = !first; sides.push(first);
   const opts = first ? [w.yes, w.no] : [w.no, w.yes];
   box.innerHTML = '<p class="progress">Word ' + (wordAt + 1) + ' of ' + WORDS.length + '</p><h3 class="bigword">' + w.w + '</h3><button type="button" class="nav-btn say" data-say="' + w.w + '" aria-label="Listen to ' + w.w + '">🔊 Listen</button>' +
-    '<p class="plainline">' + w.x.replace(/\*(.+?)\*/, '<mark>$1</mark>') + '</p><p><strong>It means:</strong> ' + w.m + '</p><p><strong>Which one fits “' + w.w + '”?</strong></p><div class="opts">' + opts.map(o => '<button type="button" class="choice">' + o + '</button>').join('') + '</div><div id="wordFb" class="why" role="status"></div><button type="button" class="btn" id="nextWord" disabled>Next word</button>';
+    '<p class="plainline" style="margin-bottom:6px">' + w.x.replace(/\*(.+?)\*/, '<mark>$1</mark>') + '</p><button type="button" class="nav-btn say" data-say="' + esc(w.x.replace(/\*/g, '')) + '" aria-label="Listen to the example sentence">🔊 Listen to the sentence</button><p><strong>It means:</strong> ' + w.m + '</p><p><strong>Which one fits “' + w.w + '”?</strong></p><div class="opts">' + opts.map(o => '<button type="button" class="choice">' + o + '</button>').join('') + '</div><div id="wordFb" class="why" role="status"></div><button type="button" class="btn" id="nextWord" disabled>Next word</button>';
   box.querySelectorAll('.choice').forEach(b => b.onclick = () => {
     const good = b.textContent === w.yes; b.classList.add(good ? 'right' : 'wrong'); b.disabled = !good;
     $('wordFb').textContent = good ? 'Yes. It means: ' + w.m + '.' : 'Look again. It means: ' + w.m + '.';
