@@ -75,23 +75,22 @@ mark{background:var(--question);color:var(--ink);padding:0 4px;border-radius:4px
   function name(c){ return (c.n === 0 ? "" : c.n + ". ") + c.t; }
   function cur(){ return DATA[Number(sel.value)]; }
 
-  /* ---------- sound: the recorded voice for words, the device's voice for sentences ---------- */
+  /* ---------- sound: one natural voice for words and sentences ---------- */
   var player = null;
-  function device(text){
-    if(!("speechSynthesis" in window)) return;
-    speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = 0.85; speechSynthesis.speak(u);
+  function hush(){ if(player){ player.pause(); player = null; } var n = document.getElementById("noVoice"); if(n) n.remove(); }
+  function say(text, btn){
+    hush();
+    var mine = player = new Audio("https://tbrgkozypzlpbmetnorl.supabase.co/functions/v1/psn-tts?v=en-US-Chirp3-HD-Enceladus&w=" + encodeURIComponent(text));
+    var failed = function(e){
+      if(player !== mine || (e && e.name === "AbortError")) return;
+      hush();
+      var n = document.createElement("p"); n.id = "noVoice"; n.className = "small"; n.setAttribute("role", "status"); n.textContent = "The voice did not load. Press Listen to try again."; btn.after(n);
+    };
+    mine.addEventListener("error", failed);
+    var p = mine.play(); if(p && p.catch) p.catch(failed);
   }
-  function say(text, word){
-    if(player) player.pause();
-    if("speechSynthesis" in window) speechSynthesis.cancel();
-    if(!word){ device(text); return; }
-    var used = false, back = function(){ if(!used){ used = true; device(text); } };
-    player = new Audio("https://tbrgkozypzlpbmetnorl.supabase.co/functions/v1/psn-tts?v=en-US-Chirp3-HD-Enceladus&w=" + encodeURIComponent(text));
-    player.addEventListener("error", back);
-    var p = player.play(); if(p && p.catch) p.catch(back);
-  }
-  function listen(text, word){ return '<button type="button" class="listen" data-say="' + esc(text.replace(/\*/g, "")) + '"' + (word ? ' data-word' : '') + ' aria-label="Listen: ' + esc(text.replace(/\*/g, "")) + '">🔊 Listen</button>'; }
-  document.addEventListener("click", function(e){ var b = e.target.closest("[data-say]"); if(b) say(b.getAttribute("data-say"), b.hasAttribute("data-word")); });
+  function listen(text){ return '<button type="button" class="listen" data-say="' + esc(text.replace(/\*/g, "")) + '" aria-label="Listen: ' + esc(text.replace(/\*/g, "")) + '">🔊 Listen</button>'; }
+  document.addEventListener("click", function(e){ var b = e.target.closest("[data-say]"); if(b) say(b.getAttribute("data-say"), b); });
 
   /* ---------- screens ---------- */
   function draw(html){
@@ -101,7 +100,7 @@ mark{background:var(--question);color:var(--ink);padding:0 4px;border-radius:4px
     var h = card.querySelector("h2"); if(h && draw.moved){ h.tabIndex = -1; h.focus({preventScroll:true}); if(card.getBoundingClientRect().top < 0) card.scrollIntoView({block:"start"}); }
     draw.moved = true;
   }
-  function next(){ if("speechSynthesis" in window) speechSynthesis.cancel(); step++; show(); }
+  function next(){ hush(); step++; show(); }
   function show(){
     var c = cur(), n = c.w.length;
     if(step === 0){
@@ -116,7 +115,7 @@ mark{background:var(--question);color:var(--ink);padding:0 4px;border-radius:4px
     var opts = shuffle([w.yes, w.no]);
     if(last.length > 1 && last[0] === last[1] && (opts[0] === w.yes) === last[0]) opts.reverse(); // never three in a row
     last = [last[1], opts[0] === w.yes]; if(last[0] === undefined) last.shift();
-    draw('<h2 class="key">' + esc(w.e) + '</h2><div class="line">' + listen(w.e, true) + '</div>' +
+    draw('<h2 class="key">' + esc(w.e) + '</h2><div class="line">' + listen(w.e) + '</div>' +
       '<p class="big">' + lit(w.x) + '</p><div class="line">' + listen(w.x) + '</div>' +
       '<p><b>It means:</b> ' + esc(w.m) + (w.j ? ' <span class="ja" lang="ja">(' + esc(w.j) + ')</span>' : '') + '</p>' +
       '<p style="margin-bottom:0"><b>Tap the one that fits “' + esc(w.e) + '”.</b></p><div class="opts">' +

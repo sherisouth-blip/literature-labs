@@ -663,18 +663,17 @@ function goTab(id) {
   hush();
   const top = document.querySelector('.hero').getBoundingClientRect().bottom + window.pageYOffset; if (window.pageYOffset > top) window.scrollTo(0, top);
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-go],[data-tab]'); if (b) goTab(b.dataset.go || b.dataset.tab); const s = e.target.closest('.say'); if (s) say(s.dataset.say); });
-/* The recorded male voice speaks everything on voice-words.json. If it can't be reached, the device's own voice does. */
+document.addEventListener('click', e => { const b = e.target.closest('[data-go],[data-tab]'); if (b) goTab(b.dataset.go || b.dataset.tab); const s = e.target.closest('.say'); if (s) say(s.dataset.say, s); });
+/* The recorded male voice speaks everything on voice-words.json. If it cannot be reached, the page says so. */
 const VOICE = 'https://tbrgkozypzlpbmetnorl.supabase.co/functions/v1/psn-tts?v=en-US-Chirp3-HD-Enceladus&w='; let player = null;
-function hush() { if (player) { player.pause(); player = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); }
-function say(t) {
-  hush(); let used = false; const mine = player = new Audio(VOICE + encodeURIComponent(t));
-  const back = () => { if (used || player !== mine) return; used = true; deviceSay(t); };
-  mine.addEventListener('error', back); const p = mine.play(); if (p && p.catch) p.catch(back);
-}
-function deviceSay(t) {
-  if (!('speechSynthesis' in window)) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.85;
-  const v = speechSynthesis.getVoices().filter(x => /^en/i.test(x.lang)).find(x => /\b(male|guy|alex|aaron|daniel|fred|evan|nathan|tom|andrew|christopher)\b/i.test(x.name)); if (v) u.voice = v; speechSynthesis.speak(u);
+function hush() { if (player) { player.pause(); player = null; } const n = $('noVoice'); if (n) n.remove(); }
+function say(t, btn) {
+  hush(); const mine = player = new Audio(VOICE + encodeURIComponent(t));
+  const failed = e => {
+    if (player !== mine || (e && e.name === 'AbortError')) return;
+    hush(); const n = document.createElement('p'); n.id = 'noVoice'; n.setAttribute('role', 'status'); n.textContent = 'The voice did not load. Press Listen to try again.'; btn.after(n);
+  };
+  mine.addEventListener('error', failed); const p = mine.play(); if (p && p.catch) p.catch(failed);
 }
 
 /* ---------- Step 1 ---------- */
