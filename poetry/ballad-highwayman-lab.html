@@ -472,7 +472,8 @@ if(location.hash.indexOf('#studio-')===0){
       <button type="button" class="btn btn-alt" onclick="playPart(2)">Listen to Part Two</button>
       <button type="button" class="btn btn-ghost" onclick="stopSpeech()">Stop</button>
     </div>
-    <p id="noSpeech" class="muted" style="display:none;">This browser can’t read aloud. Your tutor can read the poem with you instead.</p>
+    <p class="muted">Read by Winston Tharp for <a href="https://librivox.org/short-poetry-collection-139-by-various/" target="_blank" rel="noopener">LibriVox</a>. Public domain. In a few places he says a different word, such as “barrel” for “muzzle”.</p>
+    <p id="noVoice" role="status" hidden><strong>The voice did not load. Press Listen to try again.</strong></p>
     <div id="poemText" data-studio-for="story-order tims-choice refrain">
 <div class="part-head">Part One</div>
 <div class="stanza" id="p1s1"><div class="st-head"><span class="st-num">1</span><button type="button" class="listen-btn" data-say="p1s1" aria-label="Listen to stanza 1"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>Listen</button></div><p class="st-text"><span class="pl">The wind was a <button type="button" class="gloss" data-word="torrent" data-def="a fast, rushing flood of water">torrent</button> of darkness among the gusty trees.</span><br><span class="pl">The moon was a ghostly <button type="button" class="gloss" data-word="galleon" data-def="a large old sailing ship">galleon</button> tossed upon cloudy seas.</span><br><span class="pl">The road was a ribbon of moonlight over the purple <button type="button" class="gloss" data-word="moor" data-def="wild, open hilly land with few trees">moor</button>,</span><br><span class="pl">And the highwayman came riding—</span><br><span class="ind">Riding—riding—</span><br><span class="pl">The highwayman came riding, up to the old inn-door.</span></p></div>
@@ -1093,34 +1094,40 @@ document.querySelectorAll('#poemText .gloss').forEach(b => {
   });
 });
 
-/* ---------- Read aloud ---------- */
-const canSpeak = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
-function pickVoice() {
-  const vs = window.speechSynthesis.getVoices() || [];
-  return vs.find(v => /en-GB/i.test(v.lang)) || vs.find(v => /en-AU/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
-}
+/* ---------- Read aloud: Winston Tharp's LibriVox recording, one file for each stanza ---------- */
+const reader = new Audio();
+let queue = [], reading = null;
+const readingUrl = id => 'audio/highwayman/' + id + '.mp3';
 function clearSpeaking() { document.querySelectorAll('.stanza.speaking').forEach(s => s.classList.remove('speaking')); }
-function stopSpeech() { if (canSpeak) window.speechSynthesis.cancel(); clearSpeaking(); }
-function speakStanzas(ids) {
-  if (!canSpeak) { document.getElementById('noSpeech').style.display = 'block'; return; }
-  window.speechSynthesis.cancel(); clearSpeaking();
-  const v = pickVoice();
-  ids.forEach(id => {
-    const el = document.getElementById(id);
-    const text = el.querySelector('.st-text').textContent.replace(/—/g, ', ').replace(/\s+/g, ' ');
-    const u = new SpeechSynthesisUtterance(text);
-    u.rate = 0.9; u.lang = v ? v.lang : 'en-GB'; if (v) u.voice = v;
-    u.onstart = () => { clearSpeaking(); el.classList.add('speaking'); };
-    u.onend = () => el.classList.remove('speaking');
-    window.speechSynthesis.speak(u);
-  });
+function stopSpeech() { queue = []; reading = null; reader.pause(); clearSpeaking(); document.getElementById('noVoice').hidden = true; }
+function voiceFailed(id) {
+  if (reading !== id) return;
+  stopSpeech();
+  const note = document.getElementById('noVoice');
+  document.querySelector('#' + id + ' .st-head').after(note); note.hidden = false;
 }
+function readNext() {
+  clearSpeaking();
+  const id = reading = queue.shift() || null;
+  if (!id) return;
+  reader.src = readingUrl(id);
+  document.getElementById(id).classList.add('speaking');
+  const p = reader.play();
+  // Pressing another stanza stops this one, which is not a failure.
+  if (p && p.catch) p.catch(e => { if (e.name !== 'AbortError') voiceFailed(id); });
+}
+function speakStanzas(ids) { stopSpeech(); queue = ids.slice(); readNext(); }
+reader.addEventListener('ended', readNext);
+reader.addEventListener('error', () => { if (reading) voiceFailed(reading); });
+// Fetch the next stanza early, so that a whole part plays without a gap.
+reader.addEventListener('playing', () => { if (queue[0]) fetch(readingUrl(queue[0])).catch(() => {}); });
+// Stop when the poem is no longer on the screen.
+reader.addEventListener('timeupdate', () => { if (reading && !document.getElementById(reading).getClientRects().length) stopSpeech(); });
 function playPart(n) {
   const ids = Array.from(document.querySelectorAll('#poemText .stanza')).map(s => s.id).filter(id => id.indexOf('p' + n + 's') === 0);
   speakStanzas(ids);
 }
 document.querySelectorAll('.listen-btn').forEach(b => b.addEventListener('click', () => speakStanzas([b.dataset.say])));
-if (canSpeak) { window.speechSynthesis.getVoices(); if ('onvoiceschanged' in window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => {}; }
 
 /* ---------- Hoofbeats (made by the browser, no sound file needed) ---------- */
 let actx = null;
@@ -1251,7 +1258,6 @@ buildChoices('sortFig');
 buildHunt();
 buildBeats();
 document.getElementById('draftBox').addEventListener('input', analyzeDraft);
-if (!canSpeak) document.getElementById('noSpeech').style.display = 'block';
 </script>
 <script src="../studio/highwayman.js"></script>
 <script src="https://kariyasu.com/studio-lesson.js" onerror="window.studioMissing&&studioMissing()"></script>
