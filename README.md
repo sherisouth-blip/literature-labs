@@ -7,6 +7,7 @@ Pages:
 - poetry/ballad-highwayman-lab.html — Ballad workshop (The Highwayman by Alfred Noyes).
 - poetry/ballad-snowy-river-lab.html — Bush ballad workshop (The Man from Snowy River by Banjo Paterson).
 - poetry/haiku-tanka-lab.html — Haiku and tanka workshop (Bashō, Issa, Buson and two Hyakunin Isshu tanka).
+- poetry/free-verse-lab.html — Free verse workshop (The Shapes of Leaves by Arthur Sze, read on poets.org because it is under copyright; Fog by Carl Sandburg).
 
 Examination preparation:
 
