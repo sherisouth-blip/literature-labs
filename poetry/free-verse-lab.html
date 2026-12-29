@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poetry Lab: Free Verse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f7f1e3;
+    --card: #fffdf8;
+    --tint: #fbf5e8;
+    --ink: #2a2238;
+    --muted: #625a70;
+    --rule: #e7dbc3;
+    --rule-strong: #d6c49f;
+    --terracotta: #b94c2a;
+    --terracotta-soft: #f8e4da;
+    --lapis: #2c5a8a;
+    --lapis-soft: #e9f0f8;
+    --gold: #e7b440;
+    --gold-soft: #fff1c9;
+    --olive: #4f7a31;
+    --success: #2a7d4b;
+    --rh-a: #b94c2a;
+    --rh-b: #3d7a2a;
+    --rh-c: #2c5a8a;
+    --rh-d: #7b4394;
+
+  --rh-e: #8a6d00;
+  --rh-f: #00796b;
+  --rh-g: #b0306a;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Nunito', 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    margin: 0;
+    padding: 24px 20px 40px;
+    line-height: 1.65;
+    font-size: 17px;
+  }
+  .container { max-width: 880px; margin: 0 auto; }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; line-height: 1.2; font-weight: 700; }
+  h2 { font-size: 1.9em; margin: 0 0 10px; color: var(--ink); }
+  h3 { font-size: 1.22em; margin: 0 0 8px; color: var(--ink); }
+  p { margin: 0 0 12px; }
+  em { font-style: italic; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--rule-strong);
+    border-radius: 24px;
+    padding: 44px 160px 34px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    left: 10px; right: 10px; top: 10px; bottom: 10px;
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    pointer-events: none;
+  }
+  .eyebrow {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.78em;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin: 0 0 6px;
+  }
+  h1 { font-size: 3.1em; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .subtitle { color: var(--muted); margin: 0; font-size: 1.05em; }
+  .subtitle strong { color: var(--ink); }
+  .chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip {
+    font-weight: 800; font-size: 0.85em; padding: 5px 14px; border-radius: 999px;
+    background: var(--lapis-soft); color: var(--lapis); border: 1px solid #cddcec;
+  }
+  .vine-corner { position: absolute; top: -6px; width: 175px; height: auto; pointer-events: none; }
+  .vine-corner.left { left: -4px; }
+  .vine-corner.right { right: -4px; transform: scaleX(-1); }
+
+  /* ---------- Step tabs ---------- */
+  .tabs-wrap {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--paper);
+    padding: 8px 0 10px;
+    margin-bottom: 8px;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    padding: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1 0 auto;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px;
+    padding: 6px 14px 6px 8px;
+    background: transparent;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.95em;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+    -webkit-appearance: none; appearance: none;
+  }
+  .tab-btn .n {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--tint); border: 1px solid var(--rule-strong);
+    font-size: 0.85em; color: var(--ink);
+  }
+  .tab-btn:hover:not(.active) { background: var(--tint); color: var(--ink); }
+  .tab-btn.active { background: var(--ink); color: #fff; }
+  .tab-btn.active .n { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+
+  /* ---------- Panels ---------- */
+  .tab-content {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    padding: 34px 36px;
+    border-radius: 24px;
+    box-shadow: 0 1px 0 var(--rule), 0 12px 30px rgba(42,34,56,0.06);
+    display: none;
+  }
+  .tab-content.active { display: block; }
+  .lead { font-size: 1.12em; color: var(--muted); margin-bottom: 18px; }
+
+  .card {
+    background: var(--tint);
+    border: 1px solid var(--rule);
+    padding: 22px 24px;
+    border-radius: 18px;
+    margin: 18px 0;
+  }
+  .card > h3:first-child, .card > .badge:first-child { margin-top: 0; }
+  .task {
+    background: var(--card);
+    border: 2px solid var(--terracotta);
+    border-radius: 18px;
+    padding: 22px 24px;
+    margin: 20px 0;
+  }
+  .task ul { margin: 6px 0 12px; padding-left: 22px; }
+  .task li { margin-bottom: 4px; }
+  .note {
+    background: var(--lapis-soft);
+    border: 1px solid #cfdeed;
+    padding: 16px 20px;
+    border-radius: 16px;
+    margin: 18px 0;
+    font-size: 0.98em;
+  }
+  .note ul { padding-left: 22px; }
+  .badge { display: inline-block; font-weight: 800; font-size: 0.78em; padding: 3px 12px; border-radius: 999px; margin-bottom: 8px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .badge-free { background: #e6e9ec; color: #3d4a55; }
+  .badge-sonnet { background: var(--gold-soft); color: #6b4d00; border: 1px solid #f1d98a; }
+
+  /* ---------- Poems ---------- */
+  .poem {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    padding: 20px 26px;
+    border-radius: 14px;
+    margin: 12px 0 4px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 1.08em;
+    line-height: 1.75;
+  }
+  .sonnet {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    padding: 18px 18px 18px 8px;
+    margin: 14px 0;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.06em;
+  }
+  .part {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.74em;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+    margin: 4px 0 6px 46px;
+  }
+  .part::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .part.volta { color: var(--terracotta); margin-top: 16px; }
+  .part.volta::after { background: #efc4b3; }
+  .ln { display: -webkit-box; display: flex; align-items: baseline; gap: 10px; padding: 3px 0; }
+  .ln .num { width: 36px; flex: 0 0 36px; text-align: right; font-family: 'Nunito', sans-serif; font-size: 0.72em; font-weight: 700; color: #8a8195; }
+  .ln .txt { flex: 1; font-style: italic; line-height: 1.6; }
+  .ln .rl { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: 'Nunito', sans-serif; font-style: normal; font-weight: 800; font-size: 0.72em; color: #fff; }
+  .ln.l9 { background: var(--terracotta-soft); border-radius: 10px; }
+  .rw { font-weight: 700; font-style: italic; }
+  .a { color: var(--rh-a); } .b { color: var(--rh-b); } .c { color: var(--rh-c); } .d { color: var(--rh-d); }
+  .rl.a { background: var(--rh-a); color: #fff; } .rl.b { background: var(--rh-b); color: #fff; }
+  .rl.c { background: var(--rh-c); color: #fff; } .rl.d { background: var(--rh-d); color: #fff; }
+  .scheme { display: inline-flex; gap: 3px; vertical-align: middle; margin-left: 4px; }
+  .scheme span { width: 24px; height: 24px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8em; color: #fff; }
+  .scheme .a { background: var(--rh-a); } .scheme .b { background: var(--rh-b); } .scheme .c { background: var(--rh-c); } .scheme .d { background: var(--rh-d); }
+
+  .structure { display: grid; grid-template-columns: 8fr 6fr; gap: 12px; margin: 18px 0 22px; }
+  .structure .blk { border-radius: 16px; padding: 16px 18px; border: 1px solid var(--rule); background: var(--tint); }
+  .structure .blk.sestet { background: var(--terracotta-soft); border-color: #efc4b3; }
+  .structure .blk h3 { margin-bottom: 2px; }
+  .structure .blk p { margin: 0 0 8px; font-size: 0.95em; color: var(--muted); }
+
+  /* ---------- Meter ---------- */
+  .meter-demo { text-align: center; margin: 22px 0; padding: 22px 16px; background: var(--tint); border: 1px solid var(--rule); border-radius: 18px; }
+  .beats { text-align: center; font-size: 1.15em; font-weight: 800; letter-spacing: 0.03em; margin: 10px 0 18px; color: var(--muted); }
+  .beats b { color: var(--terracotta); }
+  .meter-line { font-family: 'Courier New', Courier, monospace; font-size: 1.15em; letter-spacing: 0.5px; line-height: 2.2; }
+  .stress { background: var(--gold-soft); border: 1px solid #f1d98a; padding: 2px 7px; border-radius: 6px; font-weight: bold; }
+  .unstress { color: var(--muted); }
+
+  /* ---------- Gloss ---------- */
+  .gloss { font: inherit; font-style: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; border-bottom: 2px dotted var(--lapis); -webkit-appearance: none; appearance: none; }
+  .gloss.seen { background: var(--gold-soft); border-radius: 4px; }
+  .gloss-box { background: var(--card); border: 2px solid var(--gold); border-radius: 14px; padding: 14px 18px; margin: 0 0 18px; }
+
+  /* ---------- Intro ---------- */
+  .intro-row { display: flex; align-items: center; gap: 24px; }
+  .intro-row > div { flex: 1; }
+  .lute { width: 130px; flex: 0 0 130px; height: auto; filter: drop-shadow(0 6px 8px rgba(90,58,30,0.22)); }
+  .lute-caption { background: var(--gold-soft); border: 1px solid #f1d98a; border-radius: 14px; padding: 12px 16px; font-size: 0.96em; margin: 0; }
+
+  /* ---------- Forms & buttons ---------- */
+  textarea, input {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 8px 0;
+    border: 1.5px solid var(--rule-strong);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1em;
+    background: #fff;
+    color: var(--ink);
+    -webkit-appearance: none; appearance: none;
+  }
+  textarea:focus, input:focus { outline: none; border-color: var(--lapis); box-shadow: 0 0 0 3px rgba(44,90,138,0.15); }
+  textarea { min-height: 110px; resize: vertical; }
+  label { display: block; margin-top: 14px; }
+  .line-count { font-size: 0.9em; color: var(--muted); }
+  .btn {
+    background: var(--terracotta);
+    color: #fff;
+    border: none;
+    min-height: 44px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 1em;
+    margin: 8px 8px 6px 0;
+    box-shadow: 0 2px 0 #8e3519;
+    transition: transform 0.1s, background 0.15s;
+    -webkit-appearance: none; appearance: none;
+  }
+  .btn:hover { background: #a6421f; }
+  .btn:active { transform: translateY(2px); box-shadow: 0 0 0 #8e3519; }
+  .btn-export { background: var(--success); box-shadow: 0 2px 0 #1b5c35; }
+  .btn-export:hover { background: #236c40; }
+  .export-status { display: none; background: #dff2e6; color: #145a32; padding: 12px 16px; border-radius: 12px; margin-top: 12px; font-weight: 800; }
+
+  .mark-line { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+  .syl {
+    font-family: inherit; font-size: 1.05em; font-weight: 700; min-height: 44px; min-width: 44px; padding: 8px 12px; border-radius: 10px;
+    border: 1.5px solid var(--rule-strong); background: #fff; color: var(--ink); cursor: pointer;
+    -webkit-appearance: none; appearance: none; transition: transform 0.1s, background 0.1s;
+  }
+  .syl:hover { transform: translateY(-1px); }
+  .syl.on { background: var(--gold); font-weight: 800; border-color: #c9951e; }
+  .syl.gap { margin-right: 10px; }
+  .fb { margin: 8px 0; font-weight: 800; }
+  .fb.good { color: var(--success); }
+  .fb.try { color: var(--terracotta); }
+  .sort-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .sort-row:last-child { border-bottom: none; }
+  .sort-row span.txt { flex: 1 1 300px; font-style: italic; }
+  .choice { min-height: 44px; padding: 6px 20px; border-radius: 999px; border: 1.5px solid var(--rule-strong); background: #fff; color: var(--ink); cursor: pointer; font-family: inherit; font-weight: 800; font-size: 0.95em; -webkit-appearance: none; appearance: none; }
+  .choice.picked { background: var(--lapis); border-color: var(--lapis); color: #fff; }
+  .mark { width: 24px; font-weight: bold; }
+
+  .fix p { margin-top: 14px; margin-bottom: 0; }
+
+  /* ---------- Step nav ---------- */
+  .step-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule); }
+  .step-nav .spacer { flex: 1; }
+  .nav-btn { min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 0.98em; cursor: pointer; -webkit-appearance: none; appearance: none; border: 1.5px solid var(--rule-strong); background: #fff; color: var(--ink); }
+  .nav-btn.next { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .nav-btn:hover { border-color: var(--ink); }
+
+  .footer { text-align: center; color: var(--muted); font-size: 0.85em; margin-top: 22px; }
+
+  @media (max-width: 760px) {
+    .hero { padding: 84px 20px 28px; }
+    .vine-corner { width: 120px; }
+    h1 { font-size: 2.4em; }
+    .tab-btn .lbl-long { display: none; }
+  }
+  @media (max-width: 560px) {
+    body { padding: 12px 12px 30px; font-size: 16px; }
+    .tab-content { padding: 22px 18px; border-radius: 20px; }
+    .card, .task { padding: 18px 16px; }
+    .poem { padding: 16px 18px; }
+    .lute { width: 86px; flex-basis: 86px; }
+    .intro-row { gap: 12px; align-items: flex-start; }
+    .structure { grid-template-columns: 1fr; }
+    .ln .num { width: 22px; flex-basis: 22px; }
+    .part { margin-left: 32px; }
+    .sonnet { padding-right: 10px; }
+  }
+  .e { color: var(--rh-e); } .f { color: var(--rh-f); } .g { color: var(--rh-g); }
+  .rl.e { background: var(--rh-e); color: #fff; } .rl.f { background: var(--rh-f); color: #fff; } .rl.g { background: var(--rh-g); color: #fff; }
+  .scheme .e { background: var(--rh-e); } .scheme .f { background: var(--rh-f); } .scheme .g { background: var(--rh-g); }
+  .structure.four { grid-template-columns: 1fr 1fr; }
+  .structure .blk.couplet { background: var(--terracotta-soft); border-color: #efc4b3; }
+  .ln.l13, .ln.l9 { background: var(--terracotta-soft); border-radius: 10px; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+  .compare .blk { border-radius: 16px; padding: 14px 16px; border: 1px solid var(--rule); background: var(--tint); }
+  .compare .blk h3 { margin-bottom: 4px; }
+  .compare .blk p { margin: 0 0 6px; font-size: 0.95em; }
+  .match-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .match-row:last-child { border-bottom: none; }
+  .match-row .lbl { flex: 1 1 260px; }
+  .match-row select { min-height: 44px; font: inherit; font-size: 0.95em; padding: 6px 10px; border-radius: 12px; border: 1.5px solid var(--rule-strong); background: #fff; color: var(--ink); max-width: 100%; }
+  .quill { width: 110px; flex: 0 0 110px; height: auto; }
+  @media (max-width: 560px) { .compare { grid-template-columns: 1fr; } .quill { width: 72px; flex-basis: 72px; } }
+  .listen-thumb { display: block; border-radius: 18px; overflow: hidden; margin: 6px 0 4px; box-shadow: 0 6px 16px rgba(42,34,56,0.18); -webkit-tap-highlight-color: transparent; }
+  .listen-thumb svg { display: block; width: 100%; height: auto; }
+  .listen-thumb:hover { box-shadow: 0 8px 22px rgba(42,34,56,0.28); }
+  .listen-thumb:focus-visible { outline: 3px solid var(--lapis); outline-offset: 3px; }
+  .wb-inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 4px; }
+  .wb-inputs input { margin: 0; }
+  .wb-row { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .wb-row:last-child { border-bottom: none; }
+  @media (max-width: 560px) { .wb-inputs { grid-template-columns: 1fr; } }
+  .lbl { border-bottom: 1px solid var(--rule); }
+  .lbl summary { list-style: none; cursor: pointer; display: flex; gap: 10px; align-items: baseline; padding: 10px 2px; min-height: 44px; -webkit-tap-highlight-color: transparent; }
+  .lbl summary::-webkit-details-marker { display: none; }
+  .lbl summary .num { flex: 0 0 24px; color: var(--muted); font-size: 0.85em; text-align: right; }
+  .lbl summary .lbl-line { flex: 1; font-family: 'Fraunces', Georgia, serif; font-style: italic; }
+  .lbl summary::after { content: "What does it mean? ▾"; flex: 0 0 auto; font-size: 0.78em; font-weight: 700; color: var(--lapis); white-space: nowrap; }
+  .lbl[open] summary::after { content: "Hide ▴"; }
+  .lbl p { margin: 0 0 12px 34px; padding: 10px 14px; background: var(--lapis-soft); border-radius: 12px; }
+  .lbl-check { margin: 12px 0 22px; padding: 14px 16px; background: var(--gold-soft); border: 1px solid #f1d98a; border-radius: 14px; }
+  .lbl-check textarea { min-height: 70px; margin: 8px 0; }
+  .lbl-ans summary { cursor: pointer; font-weight: 700; color: var(--lapis); min-height: 44px; display: flex; align-items: center; }
+  .lbl-ans p { margin: 4px 0 0; }
+  @media (max-width: 560px) { .lbl summary { flex-wrap: wrap; } .lbl summary::after { flex-basis: 100%; padding-left: 34px; } .lbl p { margin-left: 0; } }
+  .road-map { margin: 18px 0 22px; }
+  .road-map img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--rule); }
+  .road-map figcaption { font-size: 0.9em; color: var(--muted); margin-top: 8px; text-align: center; }
+  /* ---------- Ballad additions ---------- */
+  .badge-ballad { background: var(--terracotta-soft); color: #8e3519; border: 1px solid #efc4b3; }
+  .gum-corner { position: absolute; top: -4px; width: 170px; height: auto; pointer-events: none; }
+  .gum-corner.left { left: -4px; }
+  .gum-corner.right { right: -4px; transform: scaleX(-1); }
+  .ranges { width: 140px; flex: 0 0 140px; height: auto; }
+  .arc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 18px 0 22px; align-items: stretch; }
+  .arc .blk { border-radius: 16px; padding: 14px 14px; border: 1px solid var(--rule); background: var(--tint); }
+  .arc .blk h3 { font-size: 1.05em; margin-bottom: 2px; }
+  .arc .blk p { margin: 0; font-size: 0.9em; color: var(--muted); }
+  .arc .blk .st { display: block; font-weight: 800; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lapis); margin-bottom: 4px; }
+  .arc .blk.s1 { min-height: 120px; } .arc .blk.s2 { min-height: 145px; } .arc .blk.s3 { min-height: 170px; }
+  .arc .blk.peak { min-height: 200px; background: var(--terracotta-soft); border-color: #efc4b3; }
+  .arc .blk.s5 { min-height: 135px; }
+  .stanza-shape { display: grid; grid-template-columns: 1fr; gap: 4px; margin: 10px 0 4px; }
+  .stanza-shape .bar { display: flex; align-items: center; gap: 10px; }
+  .stanza-shape .bar span.len { height: 14px; border-radius: 7px; background: var(--rule-strong); }
+  .stanza-shape .bar span.len.long { width: 78%; } .stanza-shape .bar span.len.short { width: 50%; }
+  .stanza-shape .bar .rl { flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.72em; color: #fff; }
+  .stanza-shape .bar .rl.a { background: var(--rh-a); } .stanza-shape .bar .rl.b { background: var(--rh-b); } .stanza-shape .bar .rl.c { background: var(--rh-c); } .stanza-shape .bar .rl.d { background: var(--rh-d); }
+  .stanza-shape .bar small { color: var(--muted); font-weight: 700; }
+  .who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+  .who .blk { border-radius: 16px; padding: 14px 16px; border: 1px solid var(--rule); background: var(--card); }
+  .who .blk h3 { margin-bottom: 4px; font-size: 1.08em; }
+  .who .blk p { margin: 0; font-size: 0.95em; }
+  .ballad .stz { margin-bottom: 14px; }
+  .ballad .ln.long .txt { }
+  .ballad .ln.short .txt { padding-left: 1.4em; }
+  .ballad .ln.peak { background: var(--terracotta-soft); border-radius: 10px; }
+  .meter-line.long { font-size: 1.02em; }
+  @media (max-width: 760px) { .arc { grid-template-columns: 1fr 1fr; } .arc .blk { min-height: 0 !important; } .arc .blk.peak { grid-column: span 2; } }
+  @media (max-width: 560px) { .who { grid-template-columns: 1fr; } .arc { grid-template-columns: 1fr; } .arc .blk.peak { grid-column: auto; } .ranges { width: 84px; flex-basis: 84px; } .gum-corner { width: 116px; } .meter-line.long { font-size: 0.92em; letter-spacing: 0; } .ballad .ln.short .txt { padding-left: 0.6em; } }
+  /* ---------- Line notes ---------- */
+  .ann { margin: 0 0 8px 46px; padding: 7px 12px; background: var(--lapis-soft); border-radius: 10px; font-family: 'Nunito', sans-serif; font-style: normal; font-size: 0.86em; line-height: 1.5; color: #23476e; }
+  .ann b { color: var(--lapis); }
+  .ballad.hide-notes .ann { display: none; }
+  .notes-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0 4px; }
+  .notes-bar .choice.picked { background: var(--lapis); border-color: var(--lapis); color: #fff; }
+  /* ---------- Crossword ---------- */
+  .xw-wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 12px; }
+  .xw-grid { display: grid; gap: 2px; width: 100%; max-width: 460px; }
+  .xw-cell { position: relative; aspect-ratio: 1 / 1; }
+  .xw-cell.blank { background: transparent; }
+  .xw-cell input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 1.5px solid var(--rule-strong); border-radius: 5px; background: #fff; text-align: center; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: clamp(12px, 3.6vw, 19px); text-transform: uppercase; color: var(--ink); caret-color: transparent; cursor: pointer; }
+  .xw-cell input:focus { box-shadow: none; border-color: var(--lapis); }
+  .xw-cell.inword input { background: var(--lapis-soft); }
+  .xw-cell.cur input { background: var(--gold); border-color: #c9951e; }
+  .xw-cell.bad input { background: #f9d6cc; border-color: var(--terracotta); }
+  .xw-cell.good input { color: var(--success); }
+  .xw-cell .xn { position: absolute; top: 1px; left: 3px; font-size: clamp(7px, 1.6vw, 10px); font-weight: 800; color: var(--muted); pointer-events: none; z-index: 1; line-height: 1; }
+  .xw-clues h3 { font-size: 1.05em; margin: 0 0 6px; }
+  .xw-clues ol { list-style: none; padding: 0; margin: 0 0 14px; }
+  .xw-clues li { padding: 6px 10px; border-radius: 10px; cursor: pointer; font-size: 0.95em; line-height: 1.4; }
+  .xw-clues li b { display: inline-block; min-width: 1.6em; }
+  .xw-clues li:hover { background: var(--tint); }
+  .xw-clues li.on { background: var(--gold-soft); }
+  .xw-clues li.done { color: var(--success); }
+  .xw-current { background: var(--gold-soft); border: 1px solid #f1d98a; border-radius: 12px; padding: 10px 14px; margin: 12px 0 0; font-weight: 700; min-height: 44px; }
+  .study-list { columns: 2; column-gap: 24px; margin: 10px 0 0; padding-left: 0; list-style: none; }
+  .study-list li { break-inside: avoid; margin-bottom: 6px; font-size: 0.95em; }
+  @media (max-width: 760px) { .xw-wrap { grid-template-columns: 1fr; } .xw-grid { max-width: 100%; } }
+  @media (max-width: 560px) { .ann { margin-left: 0; } .study-list { columns: 1; } .xw-grid { gap: 1px; } .xw-cell input { border-width: 1px; border-radius: 3px; } }
+  .video-wrap { position: relative; width: 100%; max-width: 640px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #1d1a24; margin: 8px 0 0; box-shadow: 0 6px 16px rgba(42,34,56,0.18); }
+  .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .award { margin: 16px 0 4px; padding: 20px 20px 22px; text-align: center; background: var(--gold-soft); border: 2px solid var(--gold); border-radius: 18px; animation: awardIn 0.6s ease-out; }
+  .award h3 { color: #6b4d00; margin: 6px 0 6px; }
+  .award .necklace { width: 240px; max-width: 80%; border-radius: 18px; box-shadow: 0 6px 18px rgba(107,77,0,0.25); height: auto; display: block; margin: 0 auto; animation: swing 2.4s ease-in-out 0.6s 2; transform-origin: 50% 0; }
+  @keyframes awardIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+  @keyframes swing { 0%,100% { transform: rotate(0); } 25% { transform: rotate(4deg); } 75% { transform: rotate(-4deg); } }
+  @media (prefers-reduced-motion: reduce) { .award, .award .necklace { animation: none; } }
+  .arc .blk { min-height: 0 !important; }
+  .arc .blk .an { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 0.95em; margin-right: 6px; letter-spacing: 0; }
+  .arc .blk.peak .an { background: var(--terracotta); }
+  @media (max-width: 760px) { .arc .blk.peak { grid-column: auto; } }
+  .arc .blk .st { white-space: nowrap; letter-spacing: 0.02em; }
+  /* ---------- Haiku & tanka additions ---------- */
+  .badge-haiku { background: #e3f1e6; color: #24613a; border: 1px solid #bfdcc8; }
+  .badge-tanka { background: #f6e3ee; color: #8a2f61; border: 1px solid #e8bfd6; }
+  .blossom-corner { position: absolute; top: -4px; width: 170px; height: auto; pointer-events: none; }
+  .blossom-corner.left { left: -4px; }
+  .blossom-corner.right { right: -4px; transform: scaleX(-1); }
+  .pond { width: 130px; flex: 0 0 130px; height: auto; }
+  .compare.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pic-ph { border: 2.5px dashed var(--rule-strong); border-radius: 16px; background: repeating-linear-gradient(45deg, var(--tint), var(--tint) 14px, #f6eedc 14px, #f6eedc 28px); min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px 22px; color: var(--muted); }
+  .pic-ph .ph-tag { font-weight: 800; font-size: 0.78em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 6px; }
+  .pic-ph .ph-desc { font-family: 'Fraunces', Georgia, serif; font-style: italic; color: var(--ink); max-width: 520px; }
+  .pic-ph .ph-file { font-size: 0.8em; margin-top: 6px; }
+  .shape { display: grid; gap: 5px; margin: 10px 0 6px; }
+  .shape .bar { display: flex; align-items: center; gap: 10px; }
+  .shape .bar .cnt { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85em; color: #fff; background: var(--lapis); }
+  .shape .bar .cnt.seven { background: var(--olive); }
+  .shape .bar span.len { height: 14px; border-radius: 7px; background: var(--rule-strong); }
+  .shape .bar span.len.five { width: 36%; } .shape .bar span.len.seven { width: 52%; }
+  .shape .bar small { color: var(--muted); font-weight: 700; }
+  .shape .cutline { margin: 2px 0 2px 40px; border-top: 2px dashed var(--terracotta); position: relative; height: 0; }
+  .shape .cutline span { position: absolute; right: 0; top: -12px; background: var(--tint); padding: 0 6px; font-size: 0.75em; font-weight: 800; color: var(--terracotta); text-transform: uppercase; letter-spacing: 0.08em; }
+  .three-poem { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 16px 20px; margin: 12px 0; }
+  .three-poem .who-line { font-size: 0.88em; color: var(--muted); margin: 0 0 8px; }
+  .three-poem .jp { font-family: 'Nunito', sans-serif; font-style: normal; font-size: 0.8em; color: var(--muted); display: block; margin-top: 1px; }
+  .lbl summary .lbl-line .jp { font-family: 'Nunito', sans-serif; font-style: normal; font-size: 0.8em; color: var(--muted); display: block; }
+  .on-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; align-items: center; }
+  .on-row .on { min-width: 40px; padding: 6px 10px; border-radius: 10px; background: #fff; border: 1.5px solid var(--rule-strong); font-weight: 800; text-align: center; }
+  .on-row .on.k { background: var(--gold-soft); border-color: #f1d98a; }
+  .on-row .tot { font-weight: 800; color: var(--lapis); margin-left: 6px; }
+  .count-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .count-row:last-child { border-bottom: none; }
+  .count-row .txt { flex: 1 1 260px; font-family: 'Fraunces', Georgia, serif; font-style: italic; }
+  .count-row .why { flex-basis: 100%; font-size: 0.92em; margin-left: 34px; }
+  .cut-poem { flex: 1 1 280px; font-family: 'Fraunces', Georgia, serif; font-style: italic; line-height: 1.6; }
+  .season-grid .match-row .lbl { flex: 1 1 200px; }
+  .line-in { display: flex; align-items: center; gap: 10px; }
+  .line-in input { flex: 1; margin: 5px 0; }
+  .line-in .tgt { flex: 0 0 96px; font-size: 0.85em; font-weight: 800; color: var(--muted); text-align: right; }
+  .line-in .tgt.ok { color: var(--success); }
+  .line-in .ln-n { flex: 0 0 22px; font-weight: 800; color: var(--muted); font-size: 0.85em; }
+  .mc-q { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .mc-q:last-of-type { border-bottom: none; }
+  .mc-q .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .choice.right { background: var(--success); border-color: var(--success); color: #fff; }
+  .choice.wrong { background: var(--terracotta-soft); border-color: var(--terracotta); color: #8e3519; }
+  .mc-q .why { font-size: 0.93em; margin-top: 6px; }
+  .mac { font-family: Georgia, 'Times New Roman', serif; }
+  .progress { font-weight: 800; color: var(--lapis); font-size: 0.92em; }
+  @media (max-width: 760px) { .compare.three { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .pond { width: 84px; flex-basis: 84px; } .blossom-corner { width: 116px; } .count-row .why { margin-left: 0; } .line-in .tgt { flex-basis: 70px; } }
+
+  /* ---------- Free verse additions ---------- */
+  [hidden] { display: none !important; }
+  .hero.plain { padding: 40px 28px 32px; }
+  .plainline { font-size: 1.2em; line-height: 1.6; }
+  .say { margin-bottom: 14px; }
+  .small { font-size: 0.93em; color: var(--muted); }
+  .dodont { margin: 10px 0 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .pair .road-map { margin: 0 0 12px; }
+  .cranes { max-width: 420px; margin: 0 auto 14px; }
+  .bigword { font-size: 1.9em; margin-bottom: 10px; }
+  .plainline mark { background: var(--gold); color: var(--ink); padding: 0 4px; border-radius: 4px; font-weight: 800; }
+  .opts { display: flex; flex-direction: column; gap: 10px; margin: 8px 0; }
+  .choice { min-height: 48px; padding: 10px 18px; border-radius: 14px; text-align: left; font-size: 1em; line-height: 1.4; }
+  .choice.right { background: #dff2e6; border-color: var(--success); color: #145a32; }
+  .choice.right::before { content: "✓ "; }
+  .choice.wrong { background: var(--terracotta-soft); border-color: var(--terracotta); }
+  .why { min-height: 1.6em; margin: 6px 0; font-weight: 700; }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .linkbtn { display: inline-flex; align-items: center; text-decoration: none; }
+  .poem.ex { font-style: normal; }
+  .progress { font-weight: 800; color: var(--muted); }
+  .ticks { padding-left: 22px; }
+  .breaker { display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; font-size: 1.15em; font-weight: 700; }
+  .gap { min-width: 44px; min-height: 44px; border: 1.5px dashed var(--rule-strong); background: #fff; border-radius: 10px; margin: 0 5px; font: inherit; color: var(--muted); cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .gap.on { background: var(--gold); border: 1.5px solid #c9951e; color: var(--ink); }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } .hero.plain { padding: 30px 18px 24px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero plain">
+    <p class="eyebrow">Free Verse Workshop</p>
+    <h1>Poetry Lab</h1>
+    <p class="subtitle">Poems without set rules, with <strong>Arthur Sze</strong> and <strong>Carl Sandburg</strong></p>
+    <div class="chips"><span class="chip">No set rhyme</span><span class="chip">No set beat</span><span class="chip">Every choice matters</span></div>
+  </header>
+
+  <nav class="tabs-wrap" aria-label="Lesson steps"><div class="tabs" id="tabs">
+    <button type="button" class="tab-btn active" data-tab="warm"><span class="n">1</span>Warm Up</button>
+    <button type="button" class="tab-btn" data-tab="look"><span class="n">2</span>Look</button>
+    <button type="button" class="tab-btn" data-tab="read"><span class="n">3</span>Read</button>
+    <button type="button" class="tab-btn" data-tab="choices"><span class="n">4</span><span><span class="lbl-long">The </span>Choices</span></button>
+    <button type="button" class="tab-btn" data-tab="check"><span class="n">5</span>Check</button>
+    <button type="button" class="tab-btn" data-tab="write"><span class="n">6</span>Write</button>
+  </div></nav>
+
+  <section id="warm" class="tab-content active">
+    <p class="eyebrow">Step 1 · Warm Up</p>
+    <h2>From Sentence to Poem</h2>
+    <p class="lead">Read this sentence aloud.</p>
+    <div class="card">
+      <span class="badge badge-free">A sentence</span>
+      <p class="plainline">The fog comes on little cat feet. It sits looking over harbor and city on silent haunches and then moves on.</p>
+      <p class="small"><strong>Haunches</strong> are the top part of a cat’s back legs. A cat sits on them.</p>
+      <button type="button" class="btn" id="breakFog">Break it into lines</button>
+      <div id="fogBox" hidden>
+        <span class="badge badge-sonnet">The poem</span>
+        <h3>Fog (Carl Sandburg, 1916)</h3>
+        <div class="poem" id="fogPoem">The fog comes<br>on little cat feet.<br><br>It sits looking<br>over harbor and city<br>on silent haunches<br>and then moves on.</div>
+        <button type="button" class="nav-btn say" data-say="The fog comes on little cat feet. It sits looking over harbor and city on silent haunches and then moves on.">🔊 Listen to the poem</button>
+        <label for="q-fog"><strong>Read the poem aloud. The words are the same. What changed?</strong></label>
+        <textarea id="q-fog" data-q="Fog: the words are the same. What changed?"></textarea>
+        <details class="lbl-ans"><summary>Show a model answer</summary><p>I read it more slowly. Each line gives me one small picture. The space in the middle feels like the fog stopping to sit down.</p></details>
+      </div>
+    </div>
+    <div class="note"><strong>Free verse</strong> is poetry with no set rhyme, no set beat, and no set length. The poet still chooses everything: where each line stops, what repeats, and how the poem ends.
+      <p class="dodont"><strong>Do</strong> ask, “Why does the line stop here?”<br><strong>Don’t</strong> think, “No rules, so anything will do.”</p></div>
+    <div class="step-nav"><span class="spacer"></span><button type="button" class="nav-btn next" data-go="look">Next: Look →</button></div>
+  </section>
+
+  <section id="look" class="tab-content">
+    <p class="eyebrow">Step 2 · Look</p>
+    <h2>Two Pictures</h2>
+    <p class="lead">Look at both pictures before you read.</p>
+    <div class="pair">
+      <figure class="road-map"><img src="images/logged-island.webp" width="1200" height="825" alt="An island seen from straight above, like a photograph from a drone. Pale gravel roads branch out through dark green forest, and each small road ends at a bare brown patch where the trees have been cut down."><figcaption>An island from the air. The brown patches are <strong>logged</strong>: the trees were cut down for wood.</figcaption></figure>
+      <figure class="road-map"><img src="images/leaf-veins.webp" width="1200" height="825" alt="One orange and gold maple leaf seen close up. Pale veins start at the stem and branch out again and again until they reach the edges of the leaf."><figcaption>A maple leaf. The pale lines are its <strong>veins</strong>. They carry water and food.</figcaption></figure>
+    </div>
+    <label for="q-look"><strong>What looks the same in both pictures? What is different?</strong></label>
+    <textarea id="q-look" data-q="Two pictures: what looks the same, and what is different?"></textarea>
+    <details class="lbl-ans"><summary>Show a model answer</summary><p>The roads branch out like the veins. But the veins feed the leaf, and the roads are there to take the trees away.</p></details>
+    <div class="card"><p class="eyebrow">Words you will need</p><div id="wordCard"></div></div>
+    <div class="step-nav"><button type="button" class="nav-btn" data-go="warm">← Back</button><button type="button" class="nav-btn next" data-go="read">Next: Read →</button></div>
+  </section>
+
+  <section id="read" class="tab-content">
+    <p class="eyebrow">Step 3 · Read</p>
+    <h2>The Shapes of Leaves</h2>
+    <p class="lead">Open the poem. Read it twice, the second time aloud.</p>
+    <p><a class="btn linkbtn" href="https://poets.org/poem/shapes-leaves" target="_blank" rel="noopener">Open the poem on poets.org ↗</a></p>
+    <p class="small">The poem opens in a new tab. Keep both tabs open, so you can go back and look.</p>
+    <div class="note"><strong>Arthur Sze</strong> (say it <em>zee</em>) was born in New York City in 1950. His parents came from China. He also translates Chinese poems into English. In 2025 he became the United States Poet Laureate, the country’s official poet.</div>
+    <div class="card"><p class="eyebrow">Read it slowly</p><h3>One group at a time</h3><p>The poem has six groups of three lines.</p><div id="readQs"></div></div>
+    <div class="step-nav"><button type="button" class="nav-btn" data-go="look">← Back</button><button type="button" class="nav-btn next" data-go="choices">Next: The Choices →</button></div>
+  </section>
+
+  <section id="choices" class="tab-content">
+    <p class="eyebrow">Step 4 · The Choices</p>
+    <h2>What Did the Poet Choose?</h2>
+    <p class="lead">See each choice in an example. Then find it in “The Shapes of Leaves”.</p>
+    <div id="choiceList"></div>
+    <div class="card"><p class="eyebrow">Your turn</p><h3>Line-break lab</h3>
+      <p>Tap between two words to start a new line. Tap again to undo.</p>
+      <div id="breaker" class="breaker" role="group" aria-label="Tap a gap to break the line"></div>
+      <div class="poem" id="breakPoem" aria-live="polite"></div>
+      <label for="q-break"><strong>Read your version aloud. Which line break do you like best? Why?</strong></label>
+      <textarea id="q-break" data-q="Line-break lab: which break do you like best, and why?"></textarea>
+      <details class="lbl-ans"><summary>See two versions</summary><div class="compare"><div class="blk"><div class="poem">The last leaf<br>on the maple lets go<br>and nobody sees it<br>fall</div><p><strong>Fall</strong> is alone. The word drops, like the leaf.</p></div><div class="blk"><div class="poem">The last leaf on the maple<br>lets go and nobody<br>sees it fall</div><p>You stop after <strong>nobody</strong>. That line feels lonely.</p></div></div></details>
+    </div>
+    <div class="step-nav"><button type="button" class="nav-btn" data-go="read">← Back</button><button type="button" class="nav-btn next" data-go="check">Next: Check →</button></div>
+  </section>
+
+  <section id="check" class="tab-content">
+    <p class="eyebrow">Step 5 · Check</p>
+    <h2>Free Verse or Not?</h2>
+    <p class="lead">Read each one aloud. Listen for a set rhyme, beat, or count.</p>
+    <p class="progress" id="sortProgress" aria-live="polite">0 of 6 done</p>
+    <div id="sortList"></div>
+    <div class="step-nav"><button type="button" class="nav-btn" data-go="choices">← Back</button><button type="button" class="nav-btn next" data-go="write">Next: Write →</button></div>
+  </section>
+
+  <section id="write" class="tab-content">
+    <p class="eyebrow">Step 6 · Write</p>
+    <h2>Your Free Verse Poem</h2>
+    <p class="lead">Write about something in nature that you have really noticed.</p>
+    <details class="lbl-ans"><summary>Read a model poem first</summary><div class="poem">Have you walked under a willow<br>and felt its hair<br>on your face?<br><br>Have you watched one leaf<br>refuse<br>to fall?<br><br>I have seen a stump<br>as wide as our kitchen table.<br>I counted the rings and stopped<br>at my own age.<br><br>I am still<br>counting.</div><p>Two openings repeat: <strong>Have you</strong> and <strong>I</strong>. <strong>Refuse</strong> is alone, so you wait with the leaf. The ending comes back to the speaker, now.</p></details>
+    <div class="card"><p class="eyebrow">First lines</p><h3>Start with four lines</h3>
+      <label for="w1">1. A question: <strong>Have you</strong> heard, touched, or smelled…?</label><input id="w1" placeholder="Have you…">
+      <label for="w2">2. Another question that starts the same way</label><input id="w2" placeholder="Have you…">
+      <label for="w3">3. Something you have seen</label><input id="w3" placeholder="I have seen…">
+      <label for="w4">4. You, right now</label><input id="w4" placeholder="I am…">
+      <button type="button" class="btn" id="useLines">Put my lines in the box</button>
+    </div>
+    <div class="card"><h3>Now make it a poem</h3><p>Move the line breaks, add lines, and cut words you don’t need.</p>
+      <ul class="ticks"><li>An opening repeats.</li><li>One line break makes the reader stop.</li><li>The last lines come back to you.</li></ul>
+      <label for="poem"><strong>My poem</strong></label><textarea id="poem" style="min-height:260px"></textarea>
+      <button type="button" class="btn" id="checkPoem">Check my poem</button><div id="poemFb" aria-live="polite"></div>
+      <label for="q-why"><strong>Choose one line break. Why did you put it there?</strong></label>
+      <textarea id="q-why" data-q="One line break I chose, and why" style="min-height:70px"></textarea>
+    </div>
+    <button type="button" class="btn btn-export" id="copyWork">Copy my work</button>
+    <div id="copyStatus" class="export-status" role="status"></div>
+    <textarea id="copyText" hidden readonly aria-label="My work, to copy by hand"></textarea>
+    <p class="small">Your work stays on this device until you copy it into your Google Doc.</p>
+    <div class="step-nav"><button type="button" class="nav-btn" data-go="check">← Back</button><span class="spacer"></span><button type="button" class="nav-btn" id="clearWork">Start again</button></div>
+  </section>
+
+  <p class="footer">Poetry Lab · “Fog” by Carl Sandburg is in the public domain · “The Shapes of Leaves” © 1998 by Arthur Sze, read at <a href="https://poets.org/poem/shapes-leaves" target="_blank" rel="noopener">the Academy of American Poets</a> · Crane photograph by Jim Hudgins/USFWS, public domain · Other pictures and example poems by Poetry Lab · Learn more: <a href="https://poets.org/glossary/free-verse" target="_blank" rel="noopener">free verse</a></p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function goTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.toggle('active', t.id === id));
+  document.querySelectorAll('.tab-btn').forEach(b => { const on = b.dataset.tab === id; b.classList.toggle('active', on); if (on) { b.setAttribute('aria-current', 'step'); const bar = $('tabs'); if (bar.scrollWidth > bar.clientWidth) bar.scrollLeft = b.offsetLeft - 16; } else b.removeAttribute('aria-current'); });
+  hush();
+  const top = document.querySelector('.hero').getBoundingClientRect().bottom + window.pageYOffset; if (window.pageYOffset > top) window.scrollTo(0, top);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-go],[data-tab]'); if (b) goTab(b.dataset.go || b.dataset.tab); const s = e.target.closest('.say'); if (s) say(s.dataset.say); });
+/* The recorded male voice speaks everything on voice-words.json. If it can't be reached, the device's own voice does. */
+const VOICE = 'https://tbrgkozypzlpbmetnorl.supabase.co/functions/v1/psn-tts?v=en-US-Chirp3-HD-Enceladus&w='; let player = null;
+function hush() { if (player) { player.pause(); player = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+function say(t) {
+  hush(); let used = false; const mine = player = new Audio(VOICE + encodeURIComponent(t));
+  const back = () => { if (used || player !== mine) return; used = true; deviceSay(t); };
+  mine.addEventListener('error', back); const p = mine.play(); if (p && p.catch) p.catch(back);
+}
+function deviceSay(t) {
+  if (!('speechSynthesis' in window)) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.85;
+  const v = speechSynthesis.getVoices().filter(x => /^en/i.test(x.lang)).find(x => /\b(male|guy|alex|aaron|daniel|fred|evan|nathan|tom|andrew|christopher)\b/i.test(x.name)); if (v) u.voice = v; speechSynthesis.speak(u);
+}
+
+/* ---------- Step 1 ---------- */
+function showFog() { $('fogBox').hidden = false; $('breakFog').hidden = true; }
+$('breakFog').addEventListener('click', () => { showFog(); remember(); });
+
+/* ---------- Step 2: words. Example, meaning, then one question. ---------- */
+const WORDS = [
+  { w: 'veins', x: 'Hold a leaf up to the light and you can see its *veins*.', m: 'thin lines that carry water and food through a leaf', yes: 'The lines on the back of a leaf', no: 'The small stones under a tree' },
+  { w: 'logged', x: 'The hill is bare because it was *logged* last year.', m: 'cut down for wood', yes: 'A forest where the trees are now stumps', no: 'A forest where new trees were planted' },
+  { w: 'contours', x: 'She drew the *contours* of the hills with one line.', m: 'the outer shape or curves of something', yes: 'The curved edge of an island on a map', no: 'The name of an island on a map' },
+  { w: 'expanse', x: 'We looked out at a wide *expanse* of sea.', m: 'a very large open area', yes: 'A desert that goes on and on', no: 'A small garden with a high wall' },
+  { w: 'grief', x: 'Her *grief* was deep after her grandfather died.', m: 'great sadness, often because someone has died', yes: 'How you feel when you lose someone you love', no: 'How you feel when you miss a bus' },
+  { w: 'winced', x: 'He *winced* when the cold water touched the cut.', m: 'made a quick face because of pain', yes: 'Someone stepped on a sharp stone', no: 'Someone sat down in a soft chair' },
+  { w: 'searing', x: 'I felt a *searing* pain when I touched the hot pan.', m: 'burning, very strong', yes: 'Heat from a fire right next to you', no: 'Cool air from an open window' },
+  { w: 'nourished', x: 'The garden was *nourished* by a week of rain.', m: 'given what it needs to live and grow', yes: 'A baby bird fed by its mother', no: 'A plant left in a dark box' }
+];
+let wordAt = 0, sides = [];
+function drawWord() {
+  const box = $('wordCard');
+  if (wordAt >= WORDS.length) { box.innerHTML = '<h3>You are ready to read.</h3><ul class="ticks">' + WORDS.map(w => '<li><strong>' + w.w + '</strong>: ' + w.m + '</li>').join('') + '</ul><button type="button" class="nav-btn" id="wordsAgain">Do the words again</button>'; $('wordsAgain').onclick = () => { wordAt = 0; drawWord(); }; return; }
+  const w = WORDS[wordAt]; let first = Math.random() < 0.5; const l = sides.slice(-2); if (l.length === 2 && l[0] === l[1]) first = !l[0]; if (wordAt === WORDS.length - 1 && sides.slice(-(WORDS.length - 1)).every(s => s === first)) first = !first; sides.push(first);
+  const opts = first ? [w.yes, w.no] : [w.no, w.yes];
+  box.innerHTML = '<p class="progress">Word ' + (wordAt + 1) + ' of ' + WORDS.length + '</p><h3 class="bigword">' + w.w + '</h3><button type="button" class="nav-btn say" data-say="' + w.w + '" aria-label="Listen to ' + w.w + '">🔊 Listen</button>' +
+    '<p class="plainline" style="margin-bottom:6px">' + w.x.replace(/\*(.+?)\*/, '<mark>$1</mark>') + '</p><button type="button" class="nav-btn say" data-say="' + esc(w.x.replace(/\*/g, '')) + '" aria-label="Listen to the example sentence">🔊 Listen to the sentence</button><p><strong>It means:</strong> ' + w.m + '</p><p><strong>Which one fits “' + w.w + '”?</strong></p><div class="opts">' + opts.map(o => '<button type="button" class="choice">' + o + '</button>').join('') + '</div><div id="wordFb" class="why" role="status"></div><button type="button" class="btn" id="nextWord" disabled>Next word</button>';
+  box.querySelectorAll('.choice').forEach(b => b.onclick = () => {
+    const good = b.textContent === w.yes; b.classList.add(good ? 'right' : 'wrong'); b.disabled = !good;
+    $('wordFb').textContent = good ? 'Yes. It means: ' + w.m + '.' : 'Look again. It means: ' + w.m + '.';
+    if (good) { box.querySelectorAll('.choice').forEach(x => { x.disabled = true; }); $('nextWord').disabled = false; }
+  });
+  $('nextWord').onclick = () => { wordAt++; drawWord(); };
+}
+
+/* ---------- Step 3: reading questions. The poem itself is read on poets.org. ---------- */
+const READ = [
+  ['Group 1', 'The first line is a list. What are all these things? What does the poet say leaves are like?', 'They are all trees. He says our feelings are like leaves: they have many different shapes.'],
+  ['Groups 2 and 3', 'The poet asks two questions about trees. Which feelings are in them?', 'Sadness and pain. The orange of one tree is so bright that it almost hurts, like a burn.'],
+  ['Groups 3 and 4', 'What does he see from the air? How does he feel? Look back at the two pictures.', 'He sees islands where the trees were cut down, with roads branching across them. He feels angry. The roads look like the veins of a leaf, but they belong to something that was destroyed.'],
+  ['Group 4', 'He sees many sandhill cranes and only one whooping crane. Look at the photograph. Why might he notice that one?', 'It is white and alone among the others. Whooping cranes are very rare, so seeing one is special. After the anger, it may feel like hope.',
+    '<figure class="road-map cranes"><img src="images/cranes.webp" width="937" height="1024" alt="A tall white whooping crane with black wing tips and a red crown spreads its wings as it lands in a field of cut stalks. Four smaller grey sandhill cranes stand around it."><figcaption>One <strong>whooping crane</strong> (white) lands among four <strong>sandhill cranes</strong> (grey). Photo: Jim Hudgins, U.S. Fish and Wildlife Service.</figcaption></figure>'],
+  ['Group 6', 'What could “a new leaf” mean? Try to find two meanings.', 'It could be a real leaf that has just opened. We also say “turn over a new leaf” when someone makes a new start. So he may be close to a change in his life.']
+];
+$('readQs').innerHTML = READ.map((r, i) => '<div class="lbl-check">' + (r[3] || '') + '<strong>' + r[0] + '.</strong> <label for="r' + i + '" style="display:inline">' + r[1] + '</label><textarea id="r' + i + '" data-q="' + esc(r[0] + ': ' + r[1]) + '" style="min-height:70px"></textarea><details class="lbl-ans"><summary>Show a model answer</summary><p>' + r[2] + '</p></details></div>').join('');
+
+/* ---------- Step 4: three choices ---------- */
+const CHOICES = [
+  { h: 'Choice 1: Repeat an opening', ex: '<b>I remember</b> the gate.<br><b>I remember</b> the dog behind it.', rule: 'When lines start the same way, the poem gets a rhythm without a beat.', q: 'Look at group 6. How does every line start?', opts: ['“I”', '“Have you”'], ans: 0, why: 'All three lines in group 6 start with “I”. “Have you” starts the two questions in group 2.' },
+  { h: 'Choice 2: Break the line to make us wait', ex: 'She opened the box and found<br><b>nothing</b>', rule: 'The reader stops for a moment at the end of a line, even when the sentence goes on.', q: 'Find “Here” at the end of a line in group 5. What does it do there?', opts: ['It rhymes with the line before.', 'It makes us stop and wait to find out where.'], ans: 1, why: 'The sentence starts with “Here”, then the line stops. We wait, and the next line tells us about the place.' },
+  { h: 'Choice 3: Give the poem a shape', ex: 'Two lines here.<br>Then a space.<br><br>Two lines here.<br>Then the end.', rule: 'A poet can choose a pattern for one poem. Nobody set the rule for them.', q: 'Sze uses groups of three lines all the way through. Is the poem still free verse?', opts: ['No. Free verse can’t have groups the same size.', 'Yes. It has no set rhyme and no set beat.'], ans: 1, why: 'Groups of three are his own choice of shape. The lines don’t rhyme and there is no set beat, so it is free verse.' }
+];
+$('choiceList').innerHTML = CHOICES.map((c, i) => '<div class="card"><h3>' + c.h + '</h3><div class="poem ex">' + c.ex + '</div><p>' + c.rule + '</p><div id="choiceQ' + i + '"><p><strong>' + c.q + '</strong></p><div class="opts">' + c.opts.map((o, j) => '<button type="button" class="choice" data-j="' + j + '">' + o + '</button>').join('') + '</div><div class="why" role="status"></div></div></div>').join('');
+function twoWay(box, isRight, why, hint, done) {
+  box.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
+    const good = isRight(b), w = box.querySelector('.why'); b.classList.add(good ? 'right' : 'wrong'); b.disabled = true;
+    w.textContent = (good ? '✓ Yes. ' + why : 'Look again. ' + hint);
+    if (good) { box.querySelectorAll('.choice').forEach(x => { x.disabled = true; }); if (done) done(); }
+  }));
+}
+CHOICES.forEach((c, i) => twoWay($('choiceQ' + i), b => +b.dataset.j === c.ans, c.why, ['Find the last three lines and read only the first word of each.', 'Read both lines aloud. Do any words rhyme?', 'Does free verse mean no shape, or no set rhyme and beat?'][i]));
+
+const BREAK = 'The last leaf on the maple lets go and nobody sees it fall'.split(' '); let cuts = [];
+function brokenLines() { const out = [[]]; BREAK.forEach((w, i) => { out[out.length - 1].push(w); if (cuts.includes(i)) out.push([]); }); return out.map(l => l.join(' ')); }
+function drawBreaker() {
+  $('breaker').innerHTML = BREAK.map((w, i) => '<span>' + w + '</span>' + (i < BREAK.length - 1 ? '<button type="button" class="gap' + (cuts.includes(i) ? ' on' : '') + '" data-i="' + i + '" aria-pressed="' + cuts.includes(i) + '" aria-label="' + (cuts.includes(i) ? 'Join' : 'Break') + ' the line after ' + w + '">' + (cuts.includes(i) ? '↵' : '·') + '</button>' : '')).join('');
+  $('breakPoem').innerHTML = brokenLines().map(esc).join('<br>');
+}
+$('breaker').addEventListener('click', e => { const g = e.target.closest('.gap'); if (!g) return; const i = +g.dataset.i; cuts = cuts.includes(i) ? cuts.filter(x => x !== i) : cuts.concat(i).sort((a, b) => a - b); drawBreaker(); remember(); $('breaker').querySelector('[data-i="' + i + '"]').focus(); });
+
+/* ---------- Step 5: mixed check ---------- */
+const SORT = [
+  { t: 'My grandmother keeps<br>one yellow leaf<br>in a book<br>she never finishes', free: true, why: 'No rhyme, no set beat, and lines of different lengths. The breaks make us wait for each new fact.', hint: 'Listen to the ends of the lines. Does anything rhyme?' },
+  { t: 'The autumn leaves are red and gold,<br>the morning air is sharp and cold.', free: false, why: '“Gold” and “cold” rhyme, and both lines have the same steady beat.', hint: 'Say the last word of each line.' },
+  { t: 'One red maple leaf<br>floating slowly down the stream<br>turns and disappears', free: false, why: 'It is a haiku. The syllables are counted: 5, 7, 5.', hint: 'It doesn’t rhyme, but count the syllables in each line.' },
+  { t: 'I know this street.<br>I know its broken lamp.<br><br>I know the dog<br>who waits for nobody.', free: true, why: '“I know” repeats, but that is the poet’s own choice. There is no rhyme and no set beat.', hint: 'Repeating words is not the same as rhyme.' },
+  { t: 'A sparrow who lived in a tree<br>sang loudly from midnight to three.', free: false, why: '“Tree” and “three” rhyme, and the beat bounces along. It sounds like the start of a limerick.', hint: 'Clap as you read. Is there a steady beat?' },
+  { t: 'After the storm<br>the whole road is leaves<br>and one<br>small<br>shoe', free: true, why: 'No rhyme and no set beat. The lines get shorter, so we look at the shoe last.', hint: 'Look for a rhyme or a count. Is there one?' }
+];
+let sorted = 0;
+$('sortList').innerHTML = SORT.map((s, i) => '<div class="card" id="sort' + i + '"><div class="poem ex">' + s.t + '</div><div class="opts"><button type="button" class="choice" data-f="1">Free verse</button><button type="button" class="choice" data-f="0">Not free verse</button></div><div class="why" role="status"></div></div>').join('');
+SORT.forEach((s, i) => twoWay($('sort' + i), b => (b.dataset.f === '1') === s.free, s.why, s.hint, () => { sorted++; $('sortProgress').textContent = sorted + ' of 6 done' + (sorted === 6 ? ' ✓ Now write your own.' : ''); }));
+
+/* ---------- Step 6 ---------- */
+$('useLines').addEventListener('click', () => {
+  const lines = ['w1', 'w2', 'w3', 'w4'].map(i => $(i).value.trim()).filter(Boolean); const fb = $('poemFb');
+  if (!lines.length) { fb.innerHTML = '<p class="fb try">Write at least one line first.</p>'; return; }
+  if ($('poem').value.trim()) { fb.innerHTML = '<p class="fb try">Your poem box already has writing in it, so nothing was changed.</p>'; return; }
+  $('poem').value = lines.join('\n'); fb.innerHTML = ''; remember(); $('poem').focus();
+});
+$('checkPoem').addEventListener('click', () => {
+  const lines = $('poem').value.split('\n').map(l => l.trim()).filter(Boolean); if (!lines.length) { $('poemFb').innerHTML = '<p class="fb try">Write your poem first.</p>'; return; }
+  const words = l => l.toLowerCase().replace(/’/g, "'").replace(/[^a-z' ]/g, ' ').trim().split(/\s+/); const seen = {}; let rep = '';
+  lines.forEach(l => { const w = words(l), k = w[0] === 'i' ? 'i' : w.slice(0, 2).join(' '); if (!k) return; seen[k] = (seen[k] || 0) + 1; if (seen[k] > 1 && !rep) rep = k === 'i' ? 'I' : k; });
+  const len = lines.map(l => words(l).length), short = lines.find((l, i) => len[i] <= 2 && lines.length > 3), last = lines.slice(-3).some(l => /\b(i|me|my|i'm|i've)\b/i.test(l.replace(/’/g, "'")));
+  const row = (good, yes, no) => '<p class="fb ' + (good ? 'good' : 'try') + '">' + (good ? '✓ ' + yes : '→ ' + no) + '</p>';
+  $('poemFb').innerHTML = row(rep, 'An opening repeats: “' + esc(rep) + '”.', 'Try starting two lines with the same words.') + row(short, 'This short line makes the reader stop: “' + esc(short || '') + '”.', 'Try giving one important word a line of its own.') + row(last, 'Your ending comes back to you.', 'Try ending with a line about you, now.') + '<p class="small">These are ideas, not rules. You are the poet. Read it aloud and keep what sounds right.</p>';
+});
+
+/* ---------- Work is kept on this device only ---------- */
+const KEY = 'poetry-lab-free-verse', fields = () => [...document.querySelectorAll('textarea[data-q], #poem, #w1, #w2, #w3, #w4')];
+function remember() { const o = { cuts, fog: !$('fogBox').hidden, v: {} }; fields().forEach(f => { if (f.value) o.v[f.id] = f.value; }); try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { console.warn('not saved', e); } }
+document.addEventListener('input', remember);
+try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o) { cuts = o.cuts || []; if (o.fog) showFog(); Object.keys(o.v || {}).forEach(k => { if ($(k)) $(k).value = o.v[k]; }); } } catch (e) { console.warn('could not load', e); }
+let sure = false; $('clearWork').addEventListener('click', e => { if (!sure) { sure = true; e.target.textContent = 'Erase all my work? Tap again'; setTimeout(() => { sure = false; e.target.textContent = 'Start again'; }, 5000); return; } try { localStorage.removeItem(KEY); } catch (x) { console.warn(x); } fields().forEach(f => { f.value = ''; }); location.reload(); });
+
+function work() {
+  const rows = [...document.querySelectorAll('textarea[data-q]')].filter(f => f.value.trim() && f.id !== 'q-why').map(f => [f.dataset.q, f.value.trim()]);
+  if (cuts.length) rows.splice(rows.findIndex(r => r[0].startsWith('Line-break')) < 0 ? rows.length : rows.findIndex(r => r[0].startsWith('Line-break')), 0, ['My line breaks', brokenLines().join('\n')]);
+  if ($('poem').value.trim()) rows.push(['My free verse poem', $('poem').value.trim()]); if ($('q-why').value.trim()) rows.push([$('q-why').dataset.q, $('q-why').value.trim()]); return rows;
+}
+$('copyWork').addEventListener('click', async () => {
+  const rows = work(), st = $('copyStatus'); st.style.display = 'block'; if (!rows.length) { st.textContent = 'There is nothing to copy yet. Write something first.'; return; }
+  const title = 'Free Verse: “The Shapes of Leaves” by Arthur Sze', text = title + '\n\n' + rows.map(r => r[0] + '\n' + r[1]).join('\n\n'), html = '<h2>' + title + '</h2>' + rows.map(r => '<h3>' + esc(r[0]) + '</h3><p>' + esc(r[1]).replace(/\n/g, '<br>') + '</p>').join('');
+  try { if (window.ClipboardItem && navigator.clipboard.write) await navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([text], { type: 'text/plain' }), 'text/html': new Blob([html], { type: 'text/html' }) })]); else await navigator.clipboard.writeText(text); st.textContent = 'Copied. Now paste it into your Google Doc.'; }
+  catch (e) { console.warn(e); const t = $('copyText'); t.hidden = false; t.value = text; t.style.minHeight = '200px'; t.focus(); t.select(); st.textContent = 'This browser did not copy it. Copy the text below yourself.'; }
+});
+drawWord(); drawBreaker();
+</script>
+</body>
+</html>
