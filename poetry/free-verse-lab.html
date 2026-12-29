@@ -513,6 +513,7 @@
   .dodont { margin: 10px 0 0; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .pair .road-map { margin: 0 0 12px; }
+  .cranes { max-width: 420px; margin: 0 auto 14px; }
   .bigword { font-size: 1.9em; margin-bottom: 10px; }
   .plainline mark { background: var(--gold); color: var(--ink); padding: 0 4px; border-radius: 4px; font-weight: 800; }
   .opts { display: flex; flex-direction: column; gap: 10px; margin: 8px 0; }
@@ -651,7 +652,7 @@
     <div class="step-nav"><button type="button" class="nav-btn" data-go="check">← Back</button><span class="spacer"></span><button type="button" class="nav-btn" id="clearWork">Start again</button></div>
   </section>
 
-  <p class="footer">Poetry Lab · “Fog” by Carl Sandburg is in the public domain · “The Shapes of Leaves” © 1998 by Arthur Sze, read at <a href="https://poets.org/poem/shapes-leaves" target="_blank" rel="noopener">the Academy of American Poets</a> · Pictures and all other example poems by Poetry Lab · Learn more: <a href="https://poets.org/glossary/free-verse" target="_blank" rel="noopener">free verse</a></p>
+  <p class="footer">Poetry Lab · “Fog” by Carl Sandburg is in the public domain · “The Shapes of Leaves” © 1998 by Arthur Sze, read at <a href="https://poets.org/poem/shapes-leaves" target="_blank" rel="noopener">the Academy of American Poets</a> · Crane photograph by Jim Hudgins/USFWS, public domain · Other pictures and example poems by Poetry Lab · Learn more: <a href="https://poets.org/glossary/free-verse" target="_blank" rel="noopener">free verse</a></p>
 </div>
 <script>
 const $ = id => document.getElementById(id);
@@ -712,10 +713,11 @@ const READ = [
   ['Group 1', 'The first line is a list. What are all these things? What does the poet say leaves are like?', 'They are all trees. He says our feelings are like leaves: they have many different shapes.'],
   ['Groups 2 and 3', 'The poet asks two questions about trees. Which feelings are in them?', 'Sadness and pain. The orange of one tree is so bright that it almost hurts, like a burn.'],
   ['Groups 3 and 4', 'What does he see from the air? How does he feel? Look back at the two pictures.', 'He sees islands where the trees were cut down, with roads branching across them. He feels angry. The roads look like the veins of a leaf, but they belong to something that was destroyed.'],
-  ['Group 4', 'He sees many sandhill cranes and only one whooping crane. Why might he notice that one?', 'It is white and alone among the others. Whooping cranes are very rare, so seeing one is special. After the anger, it may feel like hope.'],
+  ['Group 4', 'He sees many sandhill cranes and only one whooping crane. Look at the photograph. Why might he notice that one?', 'It is white and alone among the others. Whooping cranes are very rare, so seeing one is special. After the anger, it may feel like hope.',
+    '<figure class="road-map cranes"><img src="images/cranes.webp" width="937" height="1024" alt="A tall white whooping crane with black wing tips and a red crown spreads its wings as it lands in a field of cut stalks. Four smaller grey sandhill cranes stand around it."><figcaption>One <strong>whooping crane</strong> (white) lands among four <strong>sandhill cranes</strong> (grey). Photo: Jim Hudgins, U.S. Fish and Wildlife Service.</figcaption></figure>'],
   ['Group 6', 'What could “a new leaf” mean? Try to find two meanings.', 'It could be a real leaf that has just opened. We also say “turn over a new leaf” when someone makes a new start. So he may be close to a change in his life.']
 ];
-$('readQs').innerHTML = READ.map((r, i) => '<div class="lbl-check"><strong>' + r[0] + '.</strong> <label for="r' + i + '" style="display:inline">' + r[1] + '</label><textarea id="r' + i + '" data-q="' + esc(r[0] + ': ' + r[1]) + '" style="min-height:70px"></textarea><details class="lbl-ans"><summary>Show a model answer</summary><p>' + r[2] + '</p></details></div>').join('');
+$('readQs').innerHTML = READ.map((r, i) => '<div class="lbl-check">' + (r[3] || '') + '<strong>' + r[0] + '.</strong> <label for="r' + i + '" style="display:inline">' + r[1] + '</label><textarea id="r' + i + '" data-q="' + esc(r[0] + ': ' + r[1]) + '" style="min-height:70px"></textarea><details class="lbl-ans"><summary>Show a model answer</summary><p>' + r[2] + '</p></details></div>').join('');
 
 /* ---------- Step 4: three choices ---------- */
 const CHOICES = [
