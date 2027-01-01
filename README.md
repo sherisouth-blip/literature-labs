@@ -17,3 +17,7 @@ Examination preparation:
 Novel study:
 
 - novel-study/patron-saints-of-nothing/ — Patron Saints of Nothing by Randy Ribay: lessons (home.html), history board (index.html), Before You Read for every chapter (before.html), and vocabulary (vocab.html). Moved here from IELTS-plans/history-board on 2026-12-28; the old addresses forward here.
+
+Assessments:
+
+- writing-diagnostic/ — English Writing Diagnostic: short response, reading, academic and persuasive writing, editing, reflection. Prepared for Kariyasu Studio (studio/writing-diagnostic.js).
